@@ -1,8 +1,11 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="딘과 캐스의 24주를 기록하는 한국어 텍스트 게임"><title>용건 없어도 전화해</title>
-<link rel="stylesheet" href="terminal.css?v=13"></head><body>
+<link rel="stylesheet" href="terminal.css?v=15"></head><body>
 <header class="wrap masthead">
   <div class="masthead-shell">
-    <span class="masthead-label">LEBANON, KANSAS</span>
+    <div class="masthead-label">
+      <span>LEBANON, KANSAS</span>
+      <span class="masthead-version">v1.0.3</span>
+    </div>
     <div class="masthead-body">
       <div class="masthead-copy">
         <h1 id="game-title">용건 없어도 전화해</h1>
@@ -34,7 +37,7 @@
     </div>
   </div>
 </footer></div></div>
-<script src="expansion.js?v=14"></script>
+<script src="expansion.js?v=17"></script>
 <script>
 "use strict";
 const labels={hunt:"헌팅",research:"조사",out:"외출",rest:"휴식",cook:"회복 · 요리",quiet:"회복 · 쉬기",call:"회복 · 캐스에게 전화"};
@@ -101,6 +104,7 @@ const dateNote=([, , text,type,...lines])=>note(text,type,lines);
 const warmReplies={trust:"알겠어. 어디에 앉을까?",invite:"그래. 다음에 올 땐 먼저 문자할게."};
 const legacyVoiceReplies={0:"그럼 말 안 해도 돼. 내가 먼저 얘기할게.",3:"알겠어. 그럼 오늘은 내가 먼저 끊지는 않을게."};
 const follow={voice:["캐스가 용건 없이 먼저 전화했다.","캐스|네가 전에 그랬잖아. 별일 없어도 된다고.","딘|응. 계속 얘기해."],trust:["캐스가 오늘은 정말 괜찮았냐고 다시 물었다.","캐스|조금 있다 다시 전화해도 돼?","딘|그래. 이번엔 받을게."],invite:["캐스가 다음 주 저녁 메뉴를 먼저 물었다.","캐스|이번엔 내가 장 봐도 돼?","딘|양파 하나만 있으면 돼."],practical:["캐스가 도착하자마자 문자해 왔다.","캐스|도착했어. 네가 알려 준 길로 왔어.","딘|좋아. 안 헤맸네. 도착 기념으로 뭐라도 먹어. 파이가 제일 나아."]};
+// Keep the save keys stable across releases. Migrate saved data when its format changes.
 const key="after-last-call-v1";
 const openingKey="after-last-call-opening-v1";
 let openingSeen=false;
@@ -332,6 +336,25 @@ function pickHuntAftermath(thing){
    "딘|증거는 아니야. 그건 내 저녁."
  ]);
 }
+function addMixtapeEvent(rows,dailyRows){
+ const progress=state.mixtape??={recordings:0,gifted:false};
+ if(progress.gifted)return;
+ const recording=progress.recordings<mixtapeRecordings.length;
+ if(Math.random()>=(recording ? .30 : .20))return;
+ const openDays=rows.map((_,day)=>day).filter(day=>!rows[day].lines?.length);
+ if(!openDays.length)return;
+ const fillerDays=openDays.filter(day=>rows[day]===dailyRows[day]);
+ const day=pick(fillerDays.length?fillerDays:openDays);
+ const prefix=rows[day]===dailyRows[day]?"":rows[day].text+" ";
+ if(recording){
+   rows[day].text=prefix+mixtapeRecordings[progress.recordings];
+   progress.recordings++;
+ }else{
+   const [place,text,...lines]=pick(mixtapeGifts);
+   rows[day]={...note(prefix+text,place,lines),metCas:true};
+   progress.gifted=true;
+ }
+}
 function generate(action){
  if(!state.ready||state.weeks.length>=state.length||state.energy===100&&Object.hasOwn(state.counts,action))return;
  const w=state.weeks.length+1;
@@ -510,6 +533,7 @@ function generate(action){
      rows[day]={...note(text,"문자",messages),metCas:rows[day].metCas};
    }
  }
+ if(action==="rest")addMixtapeEvent(rows,dailyRows);
  if(state.energy===100)rows[6].text+=" 몸이 한계다. 다음 주는 회복에 쓰기로 했다.";
  state.weeks.push(week);state.ready=false;save();render();
 }
@@ -519,8 +543,13 @@ function pickWeeklyQuestion(action,remoteOuting){
  const used=new Set(state.weeks.map(week=>week.question?.id));
  return unpackWeeklyQuestion(pick(eligible.filter(([id])=>!used.has(id))));
 }
-function unpackWeeklyQuestion([id,,type,text,prompt,practical,open,flag,practicalReply,openReply]){
- return {id,type,text,prompt,practical,open,flag,practicalReply,openReply};
+function unpackWeeklyQuestion([id,,type,text,prompt,practical,open,flag,practicalReply,openReply,closing]){
+ return {id,type,text,prompt,practical,open,flag,practicalReply,openReply,closing};
+}
+function questionReplyLines(question,open){
+ const lines=["딘|"+(open?question.open:question.practical),"캐스|"+(open?question.openReply:question.practicalReply)];
+ if(question.closing)lines.push("딘|"+question.closing);
+ return lines;
 }
 function refreshSavedQuestion(week){
  const original=week.question;
@@ -533,8 +562,7 @@ function refreshSavedQuestion(week){
  row.text=row.text.replace(original.text,updated.text);
  row.lines=["캐스|"+updated.prompt];
  if(week.replied!==undefined){
-   row.lines.push("딘|"+(week.replied?updated.open:updated.practical),
-     "캐스|"+(week.replied?updated.openReply:updated.practicalReply));
+   row.lines.push(...questionReplyLines(updated,week.replied));
  }
  week.question=updated;
 }
@@ -603,7 +631,7 @@ function reply(open){
  if(!week||!waitingForReply(week))return;
  const question=pendingQuestion(week);
  week.replied=open;
- week.rows[week.slot].lines.push("딘|"+(open?question.open:question.practical),"캐스|"+(open?question.openReply:question.practicalReply));
+ week.rows[week.slot].lines.push(...questionReplyLines(question,open));
  if(open)state.flags[question.flag]=true;
  state.pending={id:open?question.flag:"practical",week:week.w+1};save();render();
 }
