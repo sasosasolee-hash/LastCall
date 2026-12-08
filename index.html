@@ -34,7 +34,7 @@
     </div>
   </div>
 </footer></div></div>
-<script src="expansion.js?v=11"></script>
+<script src="expansion.js?v=14"></script>
 <script>
 "use strict";
 const labels={hunt:"헌팅",research:"조사",out:"외출",rest:"휴식",cook:"회복 · 요리",quiet:"회복 · 쉬기",call:"회복 · 캐스에게 전화"};
@@ -312,6 +312,26 @@ function writeRecoveryWeek(rows){
  rows[5]=Math.random()<.75?recoveryActivity():note(varied(recoveryWeekScenes.mornings,"recoveryMorning"));
  rows[6]=note("캐스가 떠난 뒤 다음 주 일정을 펼쳤다.");
 }
+function pickHuntAftermath(thing){
+ const nicknameLine="이번 사건에 별명을 붙여 캐스에게 문자로 보냈다.";
+ const ids=["nickname",...huntAftermath.map(([id])=>id)];
+ const seen=state.last.huntAftermath??(state.weeks.some(week=>week.rows.some(row=>row.text.startsWith(nicknameLine)))?["nickname"]:[]);
+ const remaining=ids.filter(id=>!seen.includes(id));
+ const id=pick(remaining.length?remaining:ids.filter(id=>id!==seen.at(-1)));
+ state.last.huntAftermath=remaining.length?[...seen,id]:[id];
+ if(id!=="nickname"){
+   const [,type,text,...lines]=huntAftermath.find(([sceneId])=>sceneId===id);
+   return note(text,type,lines);
+ }
+ const nickname=monsterNicknames[thing]??varied(["야간 근무자","이번 주의 손님","골칫덩이 1호"],"caseNickname");
+ return note(nicknameLine,"문자",[
+   "딘|사진 보냈어. ‘"+nickname+"’ 건이야.",
+   "캐스|기록에는 ‘"+thing+"’이라고 적혀 있어.",
+   "딘|그건 기록에 적을 이름이고. 이건 네가 내 문자에서 찾을 이름이야.",
+   "캐스|알겠어. 그럼 사진 구석에 찍힌 감자튀김은 이름이 뭐야?",
+   "딘|증거는 아니야. 그건 내 저녁."
+ ]);
+}
 function generate(action){
  if(!state.ready||state.weeks.length>=state.length||state.energy===100&&Object.hasOwn(state.counts,action))return;
  const w=state.weeks.length+1;
@@ -463,15 +483,11 @@ function generate(action){
  if(huntedThing&&!week.injury&&Math.random()<.38){
    const day=[5,6].find(d=>!rows[d].lines);
    if(day!==undefined){
-     const nickname=monsterNicknames[huntedThing]??varied(["야간 근무자","이번 주의 손님","골칫덩이 1호"],"caseNickname");
-     const line="이번 사건에 별명을 붙여 캐스에게 문자로 보냈다.";
-     rows[day]=note(rows[day]===dailyRows[day]?line:line+" "+rows[day].text,"문자",[
-       "딘|사진 보냈어. ‘"+nickname+"’ 건이야.",
-       "캐스|기록에는 ‘"+huntedThing+"’이라고 적혀 있어.",
-       "딘|그건 기록에 적을 이름이고. 이건 네가 내 문자에서 찾을 이름이야.",
-       "캐스|알겠어. 그럼 사진 구석에 찍힌 감자튀김은 이름이 뭐야?",
-       "딘|증거는 아니야. 그건 내 저녁."
-     ]);
+     const scene=pickHuntAftermath(huntedThing);
+     const previous=rows[day];
+     if(previous!==dailyRows[day])scene.text+=" "+previous.text;
+     if(previous.metCas||!["문자","통화"].includes(scene.type))scene.metCas=true;
+     rows[day]=scene;
    }
  }
  if((action==="hunt"&&!week.injury||action==="out"&&!remoteOuting)){
