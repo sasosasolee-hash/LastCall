@@ -99,7 +99,7 @@ footer button { font-size: .875rem; }
   image-rendering: pixelated;
 }
 
-.restart-confirmation {
+.restart-confirmation, .settings-panel {
   width: min(100%, 23rem);
   margin: .75rem 0 0 auto;
   padding: .85rem;
@@ -122,7 +122,13 @@ footer button { font-size: .875rem; }
 }
 .week-progress { color: var(--paper); flex-shrink: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .game-tools { margin-inline-start: auto; display: flex; justify-content: flex-end; align-items: start; gap: .5rem; }
-#collection-toggle[aria-pressed=true] { background: var(--paper); color: var(--ink); }
+#collection-toggle[aria-pressed=true], #settings-toggle[aria-expanded=true] { background: var(--paper); color: var(--ink); }
+.settings-panel fieldset { margin: 0; padding: 0; min-inline-size: 0; border: 0; }
+.settings-panel legend { color: var(--paper); }
+.speed-options { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.speed-options label { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; cursor: pointer; }
+.speed-options input { margin: 0; accent-color: var(--paper); }
+.speed-options input:focus-visible { outline: 2px dashed var(--paper); outline-offset: 3px; }
 .ending-cards { list-style: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
 .ending-card {
   display: grid;
@@ -191,7 +197,7 @@ footer button { font-size: .875rem; }
 
 @font-face {
   font-family: "After Call Pixel";
-  src: url("fonts/after-call-pixel.woff2") format("woff2");
+  src: url("fonts/after-call-pixel.woff2?v=2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -200,7 +206,7 @@ footer button { font-size: .875rem; }
   --pixel: "After Call Pixel", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 h1, h2, h3, .masthead-label, .over, .day, nav button, .actions strong,
-#restart, #collection-toggle, [data-start], [data-next], [data-reset],
+#restart, #collection-toggle, #settings-toggle, [data-start], [data-next], [data-reset],
 [data-cancel-reset], .ending-special, .choice .record > strong {
   font-family: var(--pixel);
   font-weight: 400;
