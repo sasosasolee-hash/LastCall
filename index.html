@@ -6,12 +6,12 @@
 <meta property="og:image" content="https://i.imgur.com/PgZtSkc.png">
 <meta name="twitter:image" content="https://i.imgur.com/PgZtSkc.png">
 <meta property="og:image:alt" content="TitleImage">
-<link rel="stylesheet" href="terminal.css?v=36"></head><body>
+<link rel="stylesheet" href="terminal.css?v=39"></head><body>
 <header class="wrap masthead">
   <div class="masthead-shell">
     <div class="masthead-label">
       <span>LEBANON, KANSAS</span>
-      <span class="masthead-version">v1.1.36</span>
+      <span class="masthead-version">v1.1.41</span>
     </div>
     <div class="masthead-body">
       <div class="masthead-copy">
@@ -55,7 +55,7 @@
     </div>
   </div>
 </footer><nav id="nav" aria-label="기록 보기"></nav></div></div>
-<script src="expansion.js?v=35"></script>
+<script src="expansion.js?v=36"></script>
 <script>
 "use strict";
 const labels={hunt:"헌팅",research:"조사",out:"외출",rest:"휴식",cook:"회복 · 요리",quiet:"회복 · 쉬기",call:"회복 · 캐스에게 전화"};
@@ -779,7 +779,9 @@ function journal(w,showReply=false){
  return '<ol class="rows">'+w.rows.slice(0,visibleDays(w)).map((r,i)=>{
    const replied=showReply&&i===w.slot&&w.replied!==undefined;
    const dialogue=replied?'<div data-reply-result tabindex="-1">'+renderLines(r.lines)+'</div>':details(r);
-   return '<li><span class="day">'+days[i]+'</span><div>'+(i===0?renderChristmasGift(w):'')+esc(r.text).replaceAll("\n","<br>").replaceAll("캐스",'<span class="journal-cas">캐스</span>')+dialogue+'</div></li>';
+   const narration=esc(r.text).replaceAll("\n","<br>").replaceAll("캐스",'<span class="journal-cas">캐스</span>');
+   const gift=i===0?renderChristmasGift(w):'';
+   return '<li><span class="day">'+days[i]+'</span><div>'+narration+dialogue+gift+'</div></li>';
  }).join("")+"</ol>";
 }
 const titles={hunt:"다음 사건까지",research:"불이 켜진 벙커",out:"돌아가고 싶은 곳",rest:"부엌 불을 켜 둘게"};
@@ -891,7 +893,14 @@ function rememberEnding(end){
  }
  const recorded={...end,counts:{...state.counts}};
  if(end.route==="heaven")recorded.triggerAction=state.weeks.at(-1)?.action;
- collectedEndings=mergeEndingCards([...collectedEndings,...readCollection(),recorded]);
+ const previous=mergeEndingCards([...collectedEndings,...readCollection()]);
+ collectedEndings=mergeEndingCards([...previous,recorded]);
+ if(!collectionIsComplete(previous)&&collectionIsComplete()){
+   state.completionMessage="unread";
+   contactMonth=null;
+   contactFilter="all";
+   save();
+ }
  try{localStorage.setItem(collectionKey,JSON.stringify(collectedEndings))}catch{}
 }
 const settlementLabels={house:"미국식 가정집",lake:"호숫가 통나무집",woods:"숲속 오두막",city:"도심 아파트"};
@@ -923,6 +932,10 @@ function endingActivities(end){
  }).join("");
  return '<ul class="ending-activities" role="list" aria-label="활동 횟수">'+items+'</ul>';
 }
+function collectionIsComplete(endings=collectedEndings){
+ const collectedRoutes=new Set(endings.map(({route})=>route));
+ return [...Object.keys(titles),...Object.values(tiedRoutes),"heaven"].every(route=>collectedRoutes.has(route));
+}
 function collectionView(){
  const specialRoutes=new Set(Object.values(tiedRoutes));
  const cards=collectedEndings.slice().reverse().map(end=>{
@@ -931,7 +944,8 @@ function collectionView(){
    return '<li class="ending-card'+(badge?" ending-card-special":"")+'">' +endingPicture(end,"ending-thumbnail")+
      '<div><h3>'+esc(endingTitle(end.route))+'</h3><p>'+esc(endingLocation(end))+'</p><p class="muted">'+esc(endingRelationship(end))+'</p>'+endingActivities(end)+'</div>'+tag+'</li>';
  }).join("");
- return '<section class="panel"><h2>엔딩 컬렉션</h2><ul class="ending-cards">'+cards+'</ul></section>';
+ const complete=collectionIsComplete()?'<span class="collection-complete">COMPLETE</span>':"";
+ return '<section class="panel"><div class="collection-heading"><h2>엔딩 컬렉션</h2>'+complete+'</div><ul class="ending-cards">'+cards+'</ul></section>';
 }
 function endingRestart(){
  return '<button type="button" id="ending-restart" data-toggle-reset aria-expanded="false" aria-controls="ending-restart-confirmation">새로 시작</button>'+
@@ -1050,8 +1064,14 @@ function archives(){
      '<h2>'+weekTitle(selected)+'</h2>'+journal(selected):'<p class="muted">이 달의 기록이 아직 없어.</p>')+'</section>';
 }
 const contactFilters={all:"전체",text:"문자",call:"통화",visit:"만남"};
+const completionMessage=note("","문자",[
+ "캐스|딘, 아직 안 자?",
+ "딘|응. 무슨 일인데?",
+ "캐스|없어. 그래도 보내 봤어.",
+ "딘|그래, 다음엔 용건 없어도 전화해."
+]);
 let contactFilter="all", contactMonth=null;
-const contactLatestMonth=()=>calendarMonthOf(calendarCurrentWeek());
+const contactLatestMonth=()=>calendarMonthOf(calendarCurrentWeek())+Number(Boolean(state.completionMessage));
 function contactCategory(row,week,index){
  if(row.type==="문자")return "text";
  if(row.type==="통화")return "call";
@@ -1071,7 +1091,8 @@ function contactPlace(row){
 function contactInbox(){
  const latest=contactLatestMonth();
  const month=contactMonth??latest;
- const monthLabel=calendarMonthLabel(month);
+ const endingMonth=state.completionMessage&&month===latest;
+ const monthLabel=endingMonth?"1월":calendarMonthLabel(month);
  const monthButton=(direction,label,arrow,disabled)=>
    '<button type="button" data-contact-month="'+direction+'" aria-label="'+label+'" aria-controls="inbox-month-entries"'+(disabled?' disabled':'')+'>'+arrow+'</button>';
  const navigation='<div class="inbox-month" role="group" aria-label="연락 월 선택">'+
@@ -1087,21 +1108,26 @@ function contactInbox(){
      return index===0&&week.christmasGift?[{row:week.christmasGift,index,week},entry]:[entry];
    }).reverse()
  ).filter(({row})=>row.briefContact||row.lines?.length);
- const body=entries.map(({row,index,week})=>{
+ if(endingMonth)entries.unshift({row:completionMessage,ending:true});
+ const body=entries.map(({row,index,week,ending})=>{
    const category=contactCategory(row,week,index);
    if(contactFilter!=="all"&&contactFilter!==category)return "";
    const label=category==="visit"?contactPlace(row):contactFilters[category];
    const icon=category==="text"?'<span class="inbox-envelope" aria-hidden="true"></span>':stamp(category==="call"?6:2);
-   const heading=icon+'<span class="inbox-meta">'+esc(label)+' · '+esc(weekDate(week.w)+" "+days[index])+'</span>';
+   const date=ending?"1월 첫째 주":weekDate(week.w)+" "+days[index];
+   const unread=ending&&state.completionMessage==="unread";
+   const badge=unread?' <span class="inbox-new" data-completion-new>NEW</span>':"";
+   const heading=icon+'<span class="inbox-meta">'+esc(label)+' · '+esc(date)+badge+'</span>';
    if(row.briefContact){
      const text=row.briefText??shortContacts.find(([,type,summary])=>type===row.type&&row.text.includes(summary))?.[2]??row.text;
      return '<div class="inbox-entry inbox-brief">'+heading+'<p class="inbox-brief-text">'+esc(text)+'</p></div>';
    }
    const firstLine=row.lines[0];
    const preview=firstLine.slice(firstLine.indexOf("|")+1);
-   return '<details class="inbox-entry"><summary>'+heading+
+   const attributes=ending?'class="inbox-entry inbox-completion" data-completion-message':'class="inbox-entry"';
+   return '<details '+attributes+'><summary>'+heading+
      '<span class="inbox-preview">'+esc(preview)+'</span></summary>'+
-     '<div class="inbox-detail"><p class="inbox-context">'+esc(row.text)+'</p>'+renderLines(row.lines)+'</div></details>';
+     '<div class="inbox-detail">'+(row.text?'<p class="inbox-context">'+esc(row.text)+'</p>':'')+renderLines(row.lines)+'</div></details>';
  }).join("");
  const empty=entries.length?"이달에는 이 종류의 연락이 없어.":"이달에는 캐스와 주고받은 연락이 없어.";
  return '<section class="panel contact-inbox"><h2><span class="inbox-envelope" aria-hidden="true"></span>캐스의 연락</h2>'+
@@ -1109,6 +1135,16 @@ function contactInbox(){
    '<div class="inbox-entries" id="inbox-month-entries" role="region" aria-labelledby="inbox-month-title">'+(body||'<p class="muted inbox-empty">'+empty+'</p>')+'</div></section>';
 }
 const view=document.querySelector("#view");
+view.addEventListener("toggle",e=>{
+ const message=e.target;
+ if(state.completionMessage!=="unread"||!message.open||!message.matches("[data-completion-message]"))return;
+ state.completionMessage="read";
+ save();
+ message.querySelector("[data-completion-new]")?.remove();
+ const alert=document.querySelector("#nav .contact-unread");
+ alert?.classList.remove("contact-unread");
+ alert?.removeAttribute("aria-label");
+},true);
 const settingsToggle=document.querySelector("#settings-toggle");
 const settingsPanel=document.querySelector("#game-settings");
 settingsPanel.querySelector('input[value="'+textSpeed+'"]').checked=true;
@@ -1142,7 +1178,12 @@ function render(){
      dayTimer=setTimeout(advanceDay,textSpeedIntervals[textSpeed]);
    }
  }
- document.querySelector("#nav").innerHTML=["일지","캐스의 연락","기록"].map((t,i)=>'<button data-tab="'+t+'" aria-selected="'+(tab===t)+'">'+stamp([7,6,1][i])+(t==="캐스의 연락"?"연락":t)+'</button>').join("");
+ const unreadCompletionText=state.completionMessage==="unread";
+ document.querySelector("#nav").innerHTML=["일지","캐스의 연락","기록"].map((t,i)=>{
+   const contact=t==="캐스의 연락";
+   const alert=contact&&unreadCompletionText?' class="contact-unread" aria-label="연락 · 새로 온 문자"':'';
+   return '<button data-tab="'+t+'" aria-selected="'+(tab===t)+'"'+alert+'>'+stamp([7,6,1][i])+(contact?"연락":t)+'</button>';
+ }).join("");
  view.innerHTML=tab==="일지"?mainView():tab==="컬렉션"?collectionView():tab==="캐스의 연락"?contactInbox():archives();
  const collectionToggle=document.querySelector("#collection-toggle");
  collectionToggle.hidden=collectedEndings.length===0;
