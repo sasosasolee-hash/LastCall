@@ -11,7 +11,7 @@
   <div class="masthead-shell">
     <div class="masthead-label">
       <span>LEBANON, KANSAS</span>
-      <span class="masthead-version">v1.1.33</span>
+      <span class="masthead-version">v1.1.36</span>
     </div>
     <div class="masthead-body">
       <div class="masthead-copy">
@@ -55,7 +55,7 @@
     </div>
   </div>
 </footer><nav id="nav" aria-label="기록 보기"></nav></div></div>
-<script src="expansion.js?v=34"></script>
+<script src="expansion.js?v=35"></script>
 <script>
 "use strict";
 const labels={hunt:"헌팅",research:"조사",out:"외출",rest:"휴식",cook:"회복 · 요리",quiet:"회복 · 쉬기",call:"회복 · 캐스에게 전화"};
@@ -137,6 +137,7 @@ const recoveryNotice="몸이 한계다. 다음 주는 회복에 쓰기로 했다
 const recoveryOpeningLine="딘|이번 주 헌팅은 쉬려고";
 const healingReply="캐스|그래도 네게서 직접 듣고 싶었어.";
 const dumplingReply="딘|네가 보낸 문자 때문에 만두 사 왔어.";
+const driveInReply="캐스|응. 그 전에 이미 시동 껐더라. 좀 더 있고 싶어?";
 const textSpeedKey="after-last-call-text-speed-v1";
 const textSpeedIntervals={normal:1500,fast:700,instant:0};
 let textSpeed="normal";
@@ -164,6 +165,8 @@ try{
          row.lines=row.lines.map(line=>line==="딘|이번 주 현장은 쉬려고."?recoveryOpeningLine:line);
        }else if(row.lines?.includes("캐스|그래도 네 말로 듣고 싶었어.")){
          row.lines=row.lines.map(line=>line==="캐스|그래도 네 말로 듣고 싶었어."?healingReply:line);
+       }else if(row.lines?.includes("캐스|응. 넌 그 전에 이미 시동을 껐어.")){
+         row.lines=row.lines.map(line=>line==="캐스|응. 넌 그 전에 이미 시동을 껐어."?driveInReply:line);
        }
        if(row.lines?.includes("캐스|네가 보고 싶으면 말을 안 해도 봐도 돼?")){
          row.text=row.text.replace("딘이 캐스에게 운전할 때 말없이 있어도 불편하냐고 물었다.",drivingCallTitle);
@@ -470,7 +473,7 @@ function generate(action){
    week.outingWithCas=!remoteOuting;
    const film=place.film??varied(films,"film");
    const options={
-     film:note("자동차 극장에서 캐스와 《"+film+"》를 봤다.","차 안에서",["딘|마지막 총성 들었어?","캐스|응. 넌 그 전에 이미 시동을 껐어.","딘|자막에 내 이름 나오나 보는 중이야."]),
+     film:note("자동차 극장에서 캐스와 《"+film+"》를 봤다.","차 안에서",["딘|마지막 총성 들었어?",driveInReply,"딘|자막에 내 이름 나오나 보는 중이야."]),
      pub:note("캐스와 마을 펍에 들렀다. 캐스는 내가 다트를 세 번 놓칠 때까지 점수를 셌다.","펍에서",["캐스|세 번 다 같은 곳에 떨어졌어.","딘|그것도 실력이야.","캐스|그래. 한 번 더 보여 줘."]),
      food:Math.random()<.35?note(ketchupDiner[0],"식당에서",ketchupDiner.slice(1)):note("심야 식당에서 캐스와 햄버거를 먹었다.","식당에서",state.seen.pickle?["캐스|이번에도 네 피클 받을까?","딘|벌써 네 접시에 있어."]:["딘|지붕 조명 꺼질 때까지 있을래?","캐스|네 커피 아직 남았잖아."]),
      walk:note("해가 질 때 캐스와 강가를 걸었다.","강가에서",["캐스|돌아가야 해?","딘|아직 주차 시간 남았어."]),
@@ -819,7 +822,8 @@ const sceneMilestones={
  maintenance:/베이비를 손보는 동안 나사|베이비에 새 와이퍼를 달았다. 캐스가|캐스와 베이비의 와이퍼를 갈았다|캐스가 맞는 소켓을 내밀었다/,
  music:/딘 케이브에서 주크박스로 레코드를 골랐다|딘 케이브에서 한 곡씩 번갈아 틀었다|캐스가 레코드를 뒤집으러 일어났다가|한 곡이 끝난 뒤 캐스가 일어나 레코드를 뒤집었다|폐점 직전의 음반 가게에 갔다. 마지막으로 튼 곡이 끝날 때까지|나란히 앉아 레코드 한 면을 다 들었다|캐스가 딘 케이브에서 리클라이너를 펴 줬다. 내가 잠든 뒤에야 레코드를 뒤집었다|캐스가 레코드를 골라 줬다|저녁에 같이 턴테이블에 올렸다|캐스가 어제 끝까지 못 들은 레코드를 다시 틀었다|레코드 한 면이 끝났는데 캐스는 바늘을|딘 케이브에서 레코드 한 면이 끝났다. 캐스가|테이프를 건넨 뒤 리모컨을 집었다가 도로 내려놨다. 캐스가 첫 곡을 틀었다|휴게소 벤치에 앉아 캐스에게 이어폰 한쪽을 건넸다/
 };
-const christmasThresholds={stars:5,animals:5,car:5,film:5,laundry:5,outings:10,maintenance:3,music:5,pie:10};
+const christmasThresholds={stars:3,animals:2,car:3,film:3,laundry:2,outings:6,maintenance:2,music:3,pie:6};
+const epilogueThresholds={stars:3,animals:2,pie:6};
 function countSceneMilestones(weeks){
  const counts={stars:0,animals:0,car:0,film:0,laundry:0,outings:0,maintenance:0,music:0,pie:0};
  const diningTowns=new Map();
@@ -850,7 +854,7 @@ function countSceneMilestones(weeks){
 function chooseEndingEpilogue(){
  if(state.mixtape?.gifted)return "mixtape";
  const {counts}=countSceneMilestones(state.weeks);
- const eligible=["stars","animals","pie"].filter(topic=>counts[topic]>=christmasThresholds[topic]);
+ const eligible=Object.keys(epilogueThresholds).filter(topic=>counts[topic]>=epilogueThresholds[topic]);
  return eligible.length?pick(eligible):null;
 }
 function ensureChristmasGift(week){
