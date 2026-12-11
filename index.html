@@ -18,7 +18,7 @@
   <div class="masthead-shell">
     <div class="masthead-label">
       <span>LEBANON, KANSAS</span>
-      <span class="masthead-version">v1.1.41</span>
+      <span class="masthead-version">v1.1.45</span>
     </div>
     <div class="masthead-body">
       <div class="masthead-copy">
@@ -62,7 +62,7 @@
     </div>
   </div>
 </footer><nav id="nav" aria-label="기록 보기"></nav></div></div>
-<script src="expansion.js?v=36"></script>
+<script src="expansion.js?v=40"></script>
 <script>
 "use strict";
 const labels={hunt:"헌팅",research:"조사",out:"외출",rest:"휴식",cook:"회복 · 요리",quiet:"회복 · 쉬기",call:"회복 · 캐스에게 전화"};
@@ -104,28 +104,35 @@ const outingFiller=[
  "모텔에서 체크아웃하기 전에 수건을 의자에 걸어 뒀다."
 ];
 const scenes=[
-["문자","캐스와 햄버거 얘기를 했다.",["딘|햄버거에 피클 들어가는 거 이해해?","캐스|피클은 늘 빼잖아, 딘.","딘|내가 빼는 것까지 봤어?","캐스|네가 내 접시에 놓으니까."],"pickle"],
-["통화","캐스와 물고기 얘기를 했다. 전화를 끊고 시계를 보니 아침 여섯 시였다.",["딘|물고기도 자다가 깨냐?","캐스|종류에 따라 달라.","딘|아는 만큼만 말해 봐.","캐스|딘, 시간이 좀 걸릴 거야.","딘|알아. 아직 안 자."],"fish"],
-["문자","돌아오는 길에 캐스한테 비가 오는지 물었다.",["딘|거기도 비 와?","캐스|응. 너한테 가는 방향에서 오고 있어.","딘|너도 이쪽으로 와?","캐스|지금은 생각 중이야."]],
-["통화","캐스가 다음 날 새벽에 부재중 전화에 답했다.",["캐스|어제 네가 전화했더군.","딘|지금이 몇 시인 줄 알아?","캐스|네가 받을 만한 시간이라고 생각했어.","딘|받긴 했지. 무슨 얘기부터 할까?"]],
-["문자","캐스에게 모텔 자판기 사진을 보냈다.",["딘|이거 봐. 물보다 땅콩이 싸.","캐스|그럼 땅콩을 살 거야?","딘|이미 샀어.","캐스|물도 사, 딘."]],
-["통화","라디오에서 흘러나온 노래를 캐스에게 들려줬다.",["캐스|전화 너머로는 기타가 잘 안 들려.","딘|그럼 나중에 차에서 틀어 줄게.","캐스|그래. 그때는 처음부터."]],
-["문자","캐스가 고양이 사진을 보냈다.",["캐스|네 차 밑에 있어.","딘|내가 나가면 도망갈까?","캐스|좀 전에 이미 그랬어. 넌 못 봤지만."]],
-["통화","캐스에게 아직 불이 켜진 식당을 찾았다고 했다.",["딘|메뉴판 닦을 시간이 남을 만큼 한산해.","캐스|먹고 갈 거야?","딘|너도 올 거면."]],
-["문자","캐스가 세탁기에 동전을 몇 개 넣어야 하냐고 물었다.",["캐스|세 개 넣었는데 여전히 기다리래.","딘|옆에 누르는 버튼 있어.","캐스|됐어. 이제 네 셔츠가 돌고 있어."]],
-["통화","캐스와 똑같은 광고를 보고 있다는 걸 알았다.",["캐스|저 남자는 왜 타이어를 들고 있지?","딘|타이어 장사하니까.","캐스|아니, 그걸 들고 왜 호수에 들어가느냐는 거야.","딘|잠깐만. 안 돌리고 볼게."]],
-["문자","캐스가 사진에 찍힌 별 이름을 알려 줬다.",["딘|사진 한가운데 밝은 거 뭐야?","캐스|베가야.","딘|이렇게 흔들린 걸 보고 알아?","캐스|네가 있는 곳을 아니까. 조금 더 왼쪽도 찍어 봐.","딘|그냥 와서 손으로 가리켜 줘."]],
-["통화","둘 다 끊어야 한다고 말하고도 좀 더 통화했다.",["딘|가 봐야 된다며.","캐스|그래.","딘|…여보세요?","캐스|아직 여기 있어."]],
-["문자","캐스에게 지도 사진을 보냈다.",["캐스|지도 왼쪽에 뭐가 묻었어.","딘|커피. 거긴 안 갈 거야.","캐스|커피가 마를 때까지는?"]],
-["통화","캐스에게 어디서 뭘 하는지 물었다.",["캐스|문이 열릴 때까지 계단에 앉아 있어.","딘|누가 문 열어 준대?","캐스|곧 올 거야. 그 사람 올 때까지 얘기해 줄래?"]]
+tagDialogue("contact.base.01",["문자","캐스와 햄버거 얘기를 했다.",["딘|햄버거에 피클 들어가는 거 이해해?","캐스|피클은 늘 빼잖아, 딘.","딘|내가 빼는 것까지 봤어?","캐스|네가 내 접시에 놓으니까."],"pickle"]),
+tagDialogue("contact.base.02",["통화","캐스와 물고기 얘기를 했다. 전화를 끊고 시계를 보니 아침 여섯 시였다.",["딘|물고기도 자다가 깨냐?","캐스|종류에 따라 달라.","딘|아는 만큼만 말해 봐.","캐스|딘, 시간이 좀 걸릴 거야.","딘|알아. 아직 안 자."],"fish"]),
+tagDialogue("contact.base.03",["문자","돌아오는 길에 캐스한테 비가 오는지 물었다.",["딘|거기도 비 와?","캐스|응. 너한테 가는 방향에서 오고 있어.","딘|너도 이쪽으로 와?","캐스|지금은 생각 중이야."]]),
+tagDialogue("contact.base.04",["통화","캐스가 다음 날 새벽에 부재중 전화에 답했다.",["캐스|어제 네가 전화했더군.","딘|지금이 몇 시인 줄 알아?","캐스|네가 받을 만한 시간이라고 생각했어.","딘|받긴 했지. 무슨 얘기부터 할까?"]]),
+tagDialogue("contact.base.05",["문자","캐스에게 모텔 자판기 사진을 보냈다.",["딘|이거 봐. 물보다 땅콩이 싸.","캐스|그럼 땅콩을 살 거야?","딘|이미 샀어.","캐스|물도 사, 딘."]]),
+tagDialogue("contact.base.06",["통화","라디오에서 흘러나온 노래를 캐스에게 들려줬다.",["캐스|전화 너머로는 기타가 잘 안 들려.","딘|그럼 나중에 차에서 틀어 줄게.","캐스|그래. 그때는 처음부터."]]),
+tagDialogue("contact.base.07",["문자","캐스가 고양이 사진을 보냈다.",["캐스|네 차 밑에 있어.","딘|내가 나가면 도망갈까?","캐스|좀 전에 이미 그랬어. 넌 못 봤지만."]]),
+tagDialogue("contact.base.08",["통화","캐스에게 아직 불이 켜진 식당을 찾았다고 했다.",["딘|메뉴판 닦을 시간이 남을 만큼 한산해.","캐스|먹고 갈 거야?","딘|너도 올 거면."]]),
+tagDialogue("contact.base.09",["문자","캐스가 세탁기에 동전을 몇 개 넣어야 하냐고 물었다.",["캐스|세 개 넣었는데 여전히 기다리래.","딘|옆에 누르는 버튼 있어.","캐스|됐어. 이제 네 셔츠가 돌고 있어."]]),
+tagDialogue("contact.base.10",["통화","캐스와 똑같은 광고를 보고 있다는 걸 알았다.",["캐스|저 남자는 왜 타이어를 들고 있지?","딘|타이어 장사하니까.","캐스|아니, 그걸 들고 왜 호수에 들어가느냐는 거야.","딘|잠깐만. 안 돌리고 볼게."]]),
+tagDialogue("contact.base.11",["문자","캐스가 사진에 찍힌 별 이름을 알려 줬다.",["딘|사진 한가운데 밝은 거 뭐야?","캐스|베가야.","딘|이렇게 흔들린 걸 보고 알아?","캐스|네가 있는 곳을 아니까. 조금 더 왼쪽도 찍어 봐.","딘|그냥 와서 손으로 가리켜 줘."]]),
+tagDialogue("contact.base.12",["통화","둘 다 끊어야 한다고 말하고도 좀 더 통화했다.",["딘|가 봐야 된다며.","캐스|그래.","딘|…여보세요?","캐스|아직 여기 있어."]]),
+tagDialogue("contact.base.13",["문자","캐스에게 지도 사진을 보냈다.",["캐스|지도 왼쪽에 뭐가 묻었어.","딘|커피. 거긴 안 갈 거야.","캐스|커피가 마를 때까지는?"]]),
+tagDialogue("contact.base.14",["통화","캐스에게 어디서 뭘 하는지 물었다.",["캐스|문이 열릴 때까지 계단에 앉아 있어.","딘|누가 문 열어 준대?","캐스|곧 올 거야. 그 사람 올 때까지 얘기해 줄래?"]])
 ];
 cases.push(...extraCases);
 scenes.push(...extraScenes);
 const originalContactCount=scenes.length;
 scenes.push(...newContacts,researchCoatScene);
+for(const date of extraDates)tagDialogue("date."+date[0],date);
+for(const aftermath of huntAftermath)tagDialogue(aftermath[0]==="coat-collar"?"date.coat-collar":"hunt.aftermath."+aftermath[0],aftermath);
+tagDialogue("research.coat",researchCoatScene);
+tagDialogue("travel.milkshake",fastMilkshake);
 const townDates=extraDates.filter(d=>d[1]==="town");
 const caveDates=extraDates.filter(d=>d[1]==="cave"||d[1]==="rest");
-const dateNote=([, , text,type,...lines])=>lines.length?note(text,type,lines):{...note(text,type),metCas:true};
+const dateNote=([id, , text,type,...lines])=>({
+ ...note(text,type,lines.length?lines:undefined,"date."+id),
+ ...(lines.length?{}:{metCas:true})
+});
 const warmReplies={trust:"알겠어. 어디에 앉을까?",invite:"그래. 다음에 올 땐 먼저 문자할게."};
 const legacyVoiceReplies={0:"그럼 말 안 해도 돼. 내가 먼저 얘기할게.",3:"알겠어. 그럼 오늘은 내가 먼저 끊지는 않을게."};
 const follow={voice:["캐스가 용건 없이 먼저 전화했다.","캐스|네가 전에 그랬잖아. 별일 없어도 된다고.","딘|응. 계속 얘기해."],trust:["캐스가 오늘은 정말 괜찮았냐고 다시 물었다.","캐스|조금 있다 다시 전화해도 돼?","딘|그래. 이번엔 받을게."],invite:["캐스가 다음 주 저녁 메뉴를 먼저 물었다.","캐스|이번엔 내가 장 봐도 돼?","딘|양파 하나만 있으면 돼."],practical:["캐스가 도착하자마자 문자해 왔다.","캐스|도착했어. 네가 알려 준 길로 왔어.","딘|좋아. 안 헤맸네. 도착 기념으로 뭐라도 먹어. 파이가 제일 나아."]};
@@ -224,6 +231,7 @@ try{
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));storage=true}catch{storage=false}};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function varied(a,k){
+ if(dialogueIds.has(a[0]))return pickDialogue(a);
  const used=state.last[k]??[];const available=a.map((_,i)=>i).filter(i=>!used.includes(i));
  const index=pick(available.length?available:a.map((_,i)=>i));
  state.last[k]=[...used,index].slice(-Math.max(1,Math.floor(a.length*.7)));return a[index];
@@ -237,15 +245,58 @@ function weekDate(w){
  return season+" · "+w+"주 차";
 }
 const storyWeek=w=>state.length===campaignWeeks?Math.ceil(w*52/campaignWeeks):w;
-const note=(text,type,lines)=>({text,type,lines});
+const dialogueHistoryKey="after-last-call-dialogue-history-v1";
+let dialogueHistory=readDialogueHistory();
+const queuedDialogues=new Set();
+function readDialogueHistory(){
+ try{return new Map(JSON.parse(localStorage.getItem(dialogueHistoryKey))??[])}catch{return new Map()}
+}
+function pickDialogue(entries,idFor=entry=>dialogueIds.get(entry)){
+ const unused=entries.filter(entry=>!queuedDialogues.has(idFor(entry)));
+ const candidates=unused.length?unused:entries;
+ const lastShown=entry=>dialogueHistory.get(idFor(entry))??0;
+ const oldest=Math.min(...candidates.map(lastShown));
+ const entry=pick(candidates.filter(item=>lastShown(item)===oldest));
+ const id=idFor(entry);
+ if(id)queuedDialogues.add(id);
+ return entry;
+}
+function dialogueIdFor(text,lines){
+ if(!lines?.length)return undefined;
+ if(text.includes("이번 사건에 별명을 붙여 캐스에게 문자로 보냈다."))return "hunt.aftermath.nickname";
+ if(lines[0]==="딘|이번엔 어때 보여?"&&lines[1]==="캐스|이번 건 연기가 안 나네.")return "text.meal.pancake-retake";
+ const signature=lines.join("\n");
+ return oldDialogueIds.get(signature)??oldDialoguePatterns.find(([pattern])=>pattern.test(signature))?.[1];
+}
+const note=(text,type,lines,dialogueId=dialogueIdFor(text,lines))=>({text,type,lines,dialogueId});
+function rememberVisibleDialogues(weeks){
+ const shown=[];
+ for(const week of weeks){
+   const visible=visibleDays(week);
+   for(const row of week.rows.slice(week.dialogueDaysRecorded??0,visible)){
+     const id=row.dialogueId??dialogueIdFor(row.text,row.lines);
+     if(id)shown.push(id);
+   }
+   week.dialogueDaysRecorded=visible;
+ }
+ if(!shown.length)return;
+ for(const [id,time] of readDialogueHistory()){
+   dialogueHistory.set(id,Math.max(time,dialogueHistory.get(id)??0));
+ }
+ let time=Math.max(Date.now(),...dialogueHistory.values());
+ for(const id of shown)dialogueHistory.set(id,++time);
+ try{localStorage.setItem(dialogueHistoryKey,JSON.stringify([...dialogueHistory]))}catch{}
+ save();
+}
 function objectParticle(word){
  const code=word.charCodeAt(word.length-1)-0xac00;
  return code>=0&&code<=11171&&code%28!==0?"을":"를";
 }
 function remember(id,w){if(id&&!state.seen[id])state.seen[id]=w}
 function travelContact(town, meet=false){
- const [type,line,...messages]=meet?varied(roadContacts,"roadVisit"):varied(roadMessages,"roadMessage");
- return note(line.replaceAll("{town}",town),type,messages);
+ const entry=pickDialogue(meet?roadContacts:roadMessages);
+ const [type,line,...messages]=entry;
+ return note(line.replaceAll("{town}",town),type,messages,dialogueIds.get(entry));
 }
 const weeklyCasLimit=5;
 const shortContactChance=.45;
@@ -269,8 +320,9 @@ function hasCasContact(week,day){
 }
 const casContactDays=week=>week.rows.reduce((count,_,day)=>count+Number(hasCasContact(week,day)),0);
 function emojiText(){
- const [line,...messages]=varied(casEmojiTexts,"casEmojiText");
- return note(line,"문자",messages);
+ const entry=pickDialogue(casEmojiTexts);
+ const [line,...messages]=entry;
+ return note(line,"문자",messages,dialogueIds.get(entry));
 }
 function contact(w, action, town){
  if(town&&state.pending?.id==="invite"&&w>=state.pending.week){
@@ -300,28 +352,32 @@ function contact(w, action, town){
    remember("fishBack",w);return note("캐스가 몇 주 전 물었던 물고기 얘기를 다시 꺼냈다.", "통화",["캐스|네가 물어본 물고기 말인데.","딘|그걸 아직 기억해?","캐스|네가 끝까지 들어 줬잖아."]);
  }
  if(Math.random()<shortContactChance)return shortContact(w,action);
+ if(Math.random()<.18){
+   const eligible=retirementContacts.filter(([scope])=>scope==="any"||scope.split(",").includes(action));
+   const retirement=pickDialogue(eligible);
+   const [,type,text,...lines]=retirement;
+   return note(text,type,lines,dialogueIds.get(retirement));
+ }
  if(Math.random()<.1){
    const [line,...dialogue]=briefCasCall;
    return note(line,"통화",dialogue);
  }
  if(action==="hunt"&&Math.random()<.25){
-   const [type,text,...lines]=varied(huntingContacts,"huntingContacts");
-   return note(text,type,lines);
+   const entry=pickDialogue(huntingContacts);
+   const [type,text,...lines]=entry;
+   return note(text,type,lines,dialogueIds.get(entry));
  }
  if(Math.random()<.25)return emojiText();
  if(town)return travelContact(town,action==="hunt"&&Math.random()<.3);
  if(Math.random()<.16){
-   const [line,message]=varied(unansweredTexts,"unanswered");
-   return note(line,"문자",[message]);
+   const entry=pickDialogue(unansweredTexts);
+   const [line,message]=entry;
+   return note(line,"문자",[message],dialogueIds.get(entry));
  }
  const available=scenes.filter((scene,index)=>(scene!==researchCoatScene||action==="research")&&
    (storyWeek(w)>28||index<44||index>=originalContactCount));
- const seen=state.seen.contacts??=[];
- const unused=available.filter(scene=>!seen.includes(scenes.indexOf(scene)));
- const entry=pick(unused.length?unused:available);
- if(!unused.length)state.seen.contacts=[];
- state.seen.contacts.push(scenes.indexOf(entry));
- const [type,line,dialog,id]=entry;remember(id,w);return note(line,type,dialog);
+ const entry=pickDialogue(available);
+ const [type,line,dialog,id]=entry;remember(id,w);return note(line,type,dialog,dialogueIds.get(entry));
 }
 function cost(action){
  if(action==="hunt")return state.case?.clues>=2?18:26;
@@ -334,11 +390,11 @@ const activityDays={
  rest:[...bunkerDays,...restFiller]
 };
 const visitPlans=[
- ["캐스|내일 들를게. 시간 괜찮아?","딘|응. 좌표 보내 줄게."],
- ["캐스|오늘은 늦었어. 내일 네 쪽으로 갈게.","딘|좋아. 오다가 파이 보이면 사 와."],
- ["딘|내일 시간 좀 있어?","캐스|있어. 네가 있는 데로 갈게."],
- ["캐스|내일은 내가 먼저 갈게.","딘|좋아. 시간 나면 알려 줘."],
- ["캐스|내일 네 얼굴 좀 보고 갈까 해.","딘|그럼 잠깐만 보고 가지는 말고."]
+ tagDialogue("visit.plan.01",["캐스|내일 들를게. 시간 괜찮아?","딘|응. 좌표 보내 줄게."]),
+ tagDialogue("visit.plan.02",["캐스|오늘은 늦었어. 내일 네 쪽으로 갈게.","딘|좋아. 오다가 파이 보이면 사 와."]),
+ tagDialogue("visit.plan.03",["딘|내일 시간 좀 있어?","캐스|있어. 네가 있는 데로 갈게."]),
+ tagDialogue("visit.plan.04",["캐스|내일은 내가 먼저 갈게.","딘|좋아. 시간 나면 알려 줘."]),
+ tagDialogue("visit.plan.05",["캐스|내일 네 얼굴 좀 보고 갈까 해.","딘|그럼 잠깐만 보고 가지는 말고."])
 ];
 function placeSharedDay(rows,dailyRows,day,text,before=false){
  if(rows[day]===dailyRows[day])rows[day]=note(text);
@@ -346,9 +402,10 @@ function placeSharedDay(rows,dailyRows,day,text,before=false){
  rows[day].metCas=true;
 }
 function recoveryActivity(){
- const [place,line,...dialogue]=varied(recoveryActivities,"recoveryActivity");
+ const entry=pickDialogue(recoveryActivities);
+ const [place,line,...dialogue]=entry;
  const text=line.includes("{western}")?line.replaceAll("{western}",varied(films,"recoveryFilm")):line;
- return note(text,place,dialogue.length?dialogue:undefined);
+ return note(text,place,dialogue.length?dialogue:undefined,dialogueIds.get(entry));
 }
 function writeRecoveryWeek(rows){
  const [place,visit,...visitDialogue]=varied(recoveryVisits,"recoveryVisit");
@@ -377,13 +434,11 @@ function writeRecoveryWeek(rows){
 function pickHuntAftermath(thing){
  const nicknameLine="이번 사건에 별명을 붙여 캐스에게 문자로 보냈다.";
  const ids=["nickname",...huntAftermath.map(([id])=>id)];
- const seen=state.last.huntAftermath??(state.weeks.some(week=>week.rows.some(row=>row.text.startsWith(nicknameLine)))?["nickname"]:[]);
- const remaining=ids.filter(id=>!seen.includes(id));
- const id=pick(remaining.length?remaining:ids.filter(id=>id!==seen.at(-1)));
- state.last.huntAftermath=remaining.length?[...seen,id]:[id];
+ const id=pickDialogue(ids,id=>id==="coat-collar"?"date.coat-collar":"hunt.aftermath."+id);
  if(id!=="nickname"){
-   const [,type,text,...lines]=huntAftermath.find(([sceneId])=>sceneId===id);
-   return note(text,type,lines);
+   const entry=huntAftermath.find(([sceneId])=>sceneId===id);
+   const [,type,text,...lines]=entry;
+   return note(text,type,lines,dialogueIds.get(entry));
  }
  const nickname=monsterNicknames[thing]??varied(["야간 근무자","이번 주의 손님","골칫덩이 1호"],"caseNickname");
  return note(nicknameLine,"문자",[
@@ -411,13 +466,14 @@ function addMixtapeEvent(week,dailyRows){
    rows[day].text=prefix+mixtapeRecordings[progress.recordings];
    progress.recordings++;
  }else{
-   const [place,text,...lines]=pick(mixtapeGifts);
+   const [place,text,...lines]=pickDialogue(mixtapeGifts);
    rows[day]={...note(prefix+text,place,lines),metCas:true};
    progress.gifted=true;
  }
 }
 function generate(action){
  if(!state.ready||state.weeks.length>=state.length||state.energy===100&&Object.hasOwn(state.counts,action))return;
+ queuedDialogues.clear();
  const w=state.weeks.length+1;
  const before=state.energy;
  const priorStatus={case:state.case?structuredClone(state.case):null,injured:state.injured,closed:state.closed,topTown:mostVisitedTown()??null};
@@ -475,7 +531,8 @@ function generate(action){
    rows[0]=note(town+"에 들렀다. 저녁까지 머물 생각이다.");
    const extras=townDates.filter(([id])=>storyWeek(w)>22||!["planetarium","pinball","rain-plan"].includes(id));
    const roll=Math.random();
-   const outing=roll<.22?"remote":roll<.42?"local-visit":varied(["film","pub","food","walk","shop","wait","arcade","breakfast",...extras.map(d=>d[0])],"outing");
+   const outingId=id=>extras.some(([key])=>key===id)?"date."+id:"outing."+id;
+   const outing=roll<.22?"remote":roll<.42?"local-visit":pickDialogue(["film","pub","food","walk","shop","wait","arcade","breakfast",...extras.map(d=>d[0])],outingId);
    remoteOuting=outing==="remote"||outing==="wait";
    week.outingWithCas=!remoteOuting;
    const film=place.film??varied(films,"film");
@@ -491,6 +548,7 @@ function generate(action){
    };
    rows[4]=outing==="remote"&&Math.random()<shortContactChance?shortContact(w,action):
      options[outing]??(outing==="remote"||outing==="local-visit"?travelContact(town,outing==="local-visit"):dateNote(extras.find(d=>d[0]===outing)));
+   if(Object.hasOwn(options,outing))rows[4].dialogueId=outingId(outing);
    if(!remoteOuting)place.withCas++;
    if(outing==="film")place.film=film;
    if(outing==="food"&&rows[4].lines.some(line=>line.includes("피클")))remember("pickle",w);
@@ -530,14 +588,14 @@ function generate(action){
    if(entry===mealInvite&&day===6){
      const earlier=afterCooking.filter(d=>d<6);
      if(earlier.length)day=pick(earlier);
-     else entry=pick(mealTexts.filter(text=>text!==mealInvite));
+     else entry=pickDialogue(mealTexts.filter(text=>text!==mealInvite));
    }
    const [line,...messages]=entry;
    if(entry===mealInvite)arrivals.push([day+1,"캐스가 저녁에 벙커에 왔다. 어제 남겨 둔 음식은 둘이 그 자리에서 다 먹었다."]);
    const fill=text=>text.replaceAll("{meal}",cooked).replaceAll("{when}",day===3?"어제":"며칠 전에");
    const photoAgain=cooked==="팬케이크"&&state.seen.burnt<w&&line.includes("{meal}")&&messages.length>1;
    const reply=photoAgain?["딘|이번엔 어때 보여?","캐스|이번 건 연기가 안 나네.","딘|직접 맛볼래?"]:messages;
-   rows[day]=note(fill(line),"문자",reply.map(fill));
+   rows[day]=note(fill(line),"문자",reply.map(fill),photoAgain?"text.meal.pancake-retake":dialogueIds.get(entry));
  }
  if((action==="rest"||action==="cook")&&Math.random()<.68){
    const openDays=[1,4,5,6].filter(day=>rows[day]===dailyRows[day]);
@@ -583,9 +641,10 @@ function generate(action){
    const roll=Math.random();
    if(day!==undefined&&roll<.42){
      const kind=roll<.04?"milkshake":roll<.18?"appetite":"parked";
-     const [line,...dialogue]=kind==="milkshake"?fastMilkshake:kind==="appetite"?varied(dinerAppetites,"appetite"):varied(parkedTogether,"parked");
+     const entry=kind==="milkshake"?fastMilkshake:kind==="appetite"?pickDialogue(dinerAppetites):pickDialogue(parkedTogether);
+     const [line,...dialogue]=entry;
      const text=rows[day]===dailyRows[day]?line:line+" "+rows[day].text;
-     rows[day]={...note(text,kind==="parked"?"차 옆에서":"식당에서",dialogue.length?dialogue:undefined),metCas:true};
+     rows[day]={...note(text,kind==="parked"?"차 옆에서":"식당에서",dialogue.length?dialogue:undefined,dialogueIds.get(entry)),metCas:true};
    }
  }
  if((action==="call"||casContactDays(week)<target)&&Math.random()<.28){
@@ -653,6 +712,17 @@ function reviseJournalNarration(text){
  return text;
 }
 function reviseSavedJournal(row){
+ if(row.briefContact&&row.dialogueId?.startsWith("retirement.text.")){
+   const event=retirementTexts.find(entry=>dialogueIds.get(entry)===row.dialogueId);
+   if(event){
+     const [,,,line]=event;
+     row.text=row.text.replace('\n“'+row.briefText+'”',"");
+     row.type="문자";
+     row.lines=[line];
+     delete row.briefContact;
+     delete row.briefText;
+   }
+ }
  row.text=row.text.replace(" "+recoveryNotice,"\n"+recoveryNotice);
  row.text=reviseJournalNarration(row.text);
  if(!row.lines)return;
@@ -853,8 +923,9 @@ function countSceneMilestones(weeks){
      for(const [topic,pattern] of patterns){
        if(pattern.test(scene))counts[topic]++;
      }
-     if(/(?:^|[^가-힣])(?:애플)?파이(?!프)/.test(lines)||
-        /캐스(?:와|가|에게|한테| 몫으로)[^.!?]{0,80}(?:애플)?파이(?!프)|남은 파이를 말없이 반으로 나눴다/.test(row.text))counts.pie++;
+     // In this conversation "파이" is the dog's name.
+     if(row.dialogueId!=="retirement.large-dog"&&(/(?:^|[^가-힣])(?:애플)?파이(?!프)/.test(lines)||
+        /캐스(?:와|가|에게|한테| 몫으로)[^.!?]{0,80}(?:애플)?파이(?!프)|남은 파이를 말없이 반으로 나눴다/.test(row.text)))counts.pie++;
    }
  }
  const diningTown=Array.from(diningTowns).sort((a,b)=>b[1]-a[1])[0]?.[0];
@@ -1185,6 +1256,7 @@ function render(){
      dayTimer=setTimeout(advanceDay,textSpeedIntervals[textSpeed]);
    }
  }
+ if(tab==="일지"&&week&&!state.end)rememberVisibleDialogues([week]);
  const unreadCompletionText=state.completionMessage==="unread";
  document.querySelector("#nav").innerHTML=["일지","캐스의 연락","기록"].map((t,i)=>{
    const contact=t==="캐스의 연락";
@@ -1304,6 +1376,7 @@ document.addEventListener("click",e=>{
    window.scrollTo(0,Math.min(window.scrollY,view.offsetTop-20));
  }
 });
+rememberVisibleDialogues(state.weeks);
 collectedEndings=readCollection();
 if(state.end)rememberEnding(state.end);
 render();
