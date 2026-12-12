@@ -139,6 +139,8 @@ progress::-moz-progress-bar { background: repeating-linear-gradient(90deg,var(--
 .rows { padding: 0; margin: 0; list-style: none; }
 .journal-cas { color: var(--paper); }
 .cas-name { color: var(--paper); font-weight: 400; }
+details blockquote strong > .cas-name,
+.ending-panel blockquote strong > .cas-name { font-weight: 700; }
 .actions button:is(:hover, :focus-visible) .cas-name { color: #65420f; }
 .rows li { display: grid; grid-template-columns: 1.8rem minmax(0,1fr); gap: .65rem; border-top: 1px solid var(--dim-line); padding: .65rem 0; }
 .journal-main .rows li { border-top: 1px dashed var(--line); }

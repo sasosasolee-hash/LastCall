@@ -1,24 +1,16 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8">
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TLPWG6FS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="딘과 캐스의 24주를 기록하는 한국어 텍스트 게임"><title>용건 없어도 전화해</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="딘과 캐스의 24주를 기록하는 한국어 텍스트 게임"><title>용건 없어도 전화해</title>
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:title" content="용건 없어도 전화해">
 <meta property="og:description" content="7월부터 12월까지, 사건 기록에는 적지 않은 일들">
-<meta property="og:image" content="https://i.imgur.com/PgZtSkc.png">
-<meta name="twitter:image" content="https://i.imgur.com/PgZtSkc.png">
+<meta property="og:image" content="https://sasosasolee-hash.github.io/LastCall/art/share-card.png">
 <meta property="og:image:alt" content="TitleImage">
-<link rel="stylesheet" href="terminal.css?v=47"></head><body>
+<link rel="stylesheet" href="terminal.css?v=49"></head><body>
 <header class="wrap masthead">
   <div class="masthead-shell">
     <div class="masthead-label">
       <span>LEBANON, KANSAS</span>
-      <span class="masthead-version">v1.1.61</span>
+      <span class="masthead-version">v1.1.63</span>
     </div>
     <div class="masthead-body">
       <div class="masthead-copy">
@@ -1283,7 +1275,7 @@ function endView(){
  if(route==="heaven"){
    const finalWeek=state.weeks.at(-1);
    const last=translation?translation.heavenLast[finalWeek.action==="hunt"?"hunt":"research"]:finalWeek.rows[0].text;
-   return '<section class="panel"><div class="over">'+esc(tr("heaven"))+'</div><h2>'+esc(displayEndingTitle(route))+'</h2>'+
+   return '<section class="panel ending-panel"><div class="over">'+esc(tr("heaven"))+'</div><h2>'+esc(displayEndingTitle(route))+'</h2>'+
      illustration+'<p class="muted">'+esc(last)+'</p><p>'+esc(translated?.story??combined.story())+'</p>'+
      renderLines(translated?.together??combined.lines)+'<p>'+esc(translated?.closing??combined.closing)+'</p><div class="ending-actions"><button data-tab="컬렉션">'+esc(tr("collectionOpen"))+'</button>'+endingRestart()+'</div></section>';
  }
@@ -1302,7 +1294,7 @@ function endView(){
  const localizedLater=translated?.closing??translation?.closings[state.seen.fish?"fish":state.seen.pickle?"pickle":state.meal?"meal":"none"];
  const lines=translated?(together?translated.together:translated.friends??translation.friendLines[state.flags.voice?0:1]):
    combined?(together?combined.lines:combined.friends):together?couple[route]:(state.flags.voice?["캐스|내일 별일 없어도 전화해.","딘|그래. 저녁은 같이 먹자."]:["딘|내일 저녁에 시간 있어?","캐스|있어. 내가 먼저 전화할게."]);
- return '<section class="panel"><div class="over">'+(state.length===campaignWeeks?tr("nextYear"):tr("afterYear"))+'</div><h2>'+esc(displayEndingTitle(route))+'</h2>'+illustration+'<p>'+esc(life)+'</p>'+renderLines(lines)+'<p>'+esc(localizedLater??later)+'</p>'+renderEndingEpilogue(state.end)+endingRestart()+'</section>';
+ return '<section class="panel ending-panel"><div class="over">'+(state.length===campaignWeeks?tr("nextYear"):tr("afterYear"))+'</div><h2>'+esc(displayEndingTitle(route))+'</h2>'+illustration+'<p>'+esc(life)+'</p>'+renderLines(lines)+'<p>'+esc(localizedLater??later)+'</p>'+renderEndingEpilogue(state.end)+endingRestart()+'</section>';
 }
 const actionStamps={hunt:0,research:1,out:2,rest:3,cook:4,quiet:5,call:6};
 const stamp=index=>'<span class="stamp" aria-hidden="true" style="--stamp:'+index+'"></span>';
