@@ -1,11 +1,11 @@
-<!doctype html><html lang="ko"><head>
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TLPWG6FS"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="딘과 캐스의 24주를 기록하는 한국어 텍스트 게임"><title>용건 없어도 전화해</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="딘과 캐스의 24주를 기록하는 한국어 텍스트 게임"><title>용건 없어도 전화해</title>
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:title" content="용건 없어도 전화해">
@@ -13,25 +13,30 @@
 <meta property="og:image" content="https://i.imgur.com/PgZtSkc.png">
 <meta name="twitter:image" content="https://i.imgur.com/PgZtSkc.png">
 <meta property="og:image:alt" content="TitleImage">
-<link rel="stylesheet" href="terminal.css?v=39"></head><body>
+<link rel="stylesheet" href="terminal.css?v=47"></head><body>
 <header class="wrap masthead">
   <div class="masthead-shell">
     <div class="masthead-label">
       <span>LEBANON, KANSAS</span>
-      <span class="masthead-version">v1.1.45</span>
+      <span class="masthead-version">v1.1.61</span>
     </div>
     <div class="masthead-body">
       <div class="masthead-copy">
-        <h1 id="game-title">용건 없어도 전화해</h1>
-        <p id="game-description">7월부터 12월까지, 사건 기록에는 적지 않은 일들</p>
+        <h1 id="game-title" data-label="title">용건 없어도 전화해</h1>
+        <p id="game-description" data-label="subtitle">7월부터 12월까지, 사건 기록에는 적지 않은 일들</p>
       </div>
       <img class="masthead-art" src="art/title-side-road-poles.png" width="320" height="52" alt="" fetchpriority="high">
     </div>
   </div>
   <div class="opening" id="opening">
-    <p>딘은 은퇴를 고민하고 있습니다.<br>그게 어떤 형태일지는 모르겠습니다.</p>
-    <p>6개월 동안 딘의 스케줄을 관리해 주세요.</p>
-    <button type="button" class="primary" id="start-game" data-start>게임 시작</button>
+    <fieldset class="opening-language" aria-label="Language / 언어">
+      <label lang="en"><input type="radio" name="opening-language" value="en" data-language aria-label="English"><span aria-hidden="true">Eng</span></label>
+      <span aria-hidden="true">/</span>
+      <label lang="ko"><input type="radio" name="opening-language" value="ko" data-language aria-label="한국어" checked><span lang="en" aria-hidden="true">Kor</span></label>
+    </fieldset>
+    <p><span data-label="opening1">딘은 은퇴를 고민하고 있습니다.</span><br><span data-label="opening2">그게 어떤 형태일지는 모르겠습니다.</span></p>
+    <p data-label="opening3">6개월 동안 딘의 스케줄을 관리해 주세요.</p>
+    <button type="button" class="primary" id="start-game" data-start data-label="start" lang="en">Start</button>
   </div>
 </header>
 <div id="game-shell" hidden>
@@ -39,32 +44,69 @@
   <div class="footer-row">
     <span id="save"></span>
     <div class="game-tools">
-      <button type="button" id="collection-toggle" data-tab="컬렉션" aria-pressed="false" hidden>컬렉션</button>
-      <button type="button" id="settings-toggle" aria-expanded="false" aria-controls="game-settings" hidden>설정</button>
-      <button type="button" id="restart" data-toggle-reset aria-expanded="false" aria-controls="restart-confirmation">새로 시작</button>
+      <button type="button" id="collection-toggle" data-tab="컬렉션" aria-pressed="false" data-label="collection" lang="en" hidden>Collection</button>
+      <button type="button" id="settings-toggle" aria-expanded="false" aria-controls="game-settings" data-label="settings" lang="en">Settings</button>
+      <button type="button" id="restart" data-toggle-reset aria-expanded="false" aria-controls="restart-confirmation" data-label="restart" lang="en">New Game</button>
     </div>
   </div>
   <div class="settings-panel" id="game-settings" hidden>
+    <fieldset class="language-picker">
+      <legend data-label="language" lang="en">Language</legend>
+      <div class="radio-options">
+        <label lang="ko"><input type="radio" name="settings-language" value="ko" data-language checked> 한국어</label>
+        <label lang="en"><input type="radio" name="settings-language" value="en" data-language> English</label>
+      </div>
+    </fieldset>
     <fieldset>
-      <legend>텍스트 속도</legend>
-      <div class="speed-options">
-        <label><input type="radio" name="text-speed" value="normal" checked> 기본</label>
-        <label><input type="radio" name="text-speed" value="fast"> 빠르게</label>
-        <label><input type="radio" name="text-speed" value="instant"> 한 번에</label>
+      <legend data-label="speed">텍스트 속도</legend>
+      <div class="radio-options">
+        <label><input type="radio" name="text-speed" value="normal" checked> <span data-label="normal">기본</span></label>
+        <label><input type="radio" name="text-speed" value="fast"> <span data-label="fast">빠르게</span></label>
+        <label><input type="radio" name="text-speed" value="instant"> <span data-label="instant">한 번에</span></label>
       </div>
     </fieldset>
   </div>
   <div class="restart-confirmation" id="restart-confirmation" role="region" aria-labelledby="restart-message" hidden>
-    <p id="restart-message">7월 첫째주부터 다시 시작합니다.</p>
+    <p id="restart-message" data-label="restartConfirm">7월 첫째주부터 다시 시작합니다.</p>
     <div class="restart-actions">
-      <button type="button" data-cancel-reset>취소</button>
-      <button type="button" class="primary" data-reset>새로 시작</button>
+      <button type="button" data-cancel-reset data-label="cancel">취소</button>
+      <button type="button" class="primary" data-reset data-label="restart" lang="en">New Game</button>
     </div>
   </div>
 </footer><nav id="nav" aria-label="기록 보기"></nav></div></div>
-<script src="expansion.js?v=40"></script>
+<script src="lang/ko.js?v=9"></script>
+<script src="lang/en.js?v=13"></script>
+<script src="expansion.js?v=41"></script>
 <script>
 "use strict";
+const languageStorageKey="after-last-call-language-v1";
+let language="ko";
+try{if(localStorage.getItem(languageStorageKey)==="en")language="en"}catch{}
+const locale=()=>lastCallLanguages[language];
+const tr=key=>locale().ui[key]??lastCallLanguages.ko.ui[key];
+const labelKeys=new Map(Object.entries(lastCallLanguages.ko.ui).map(([key,text])=>[text,key]));
+const displayLabel=text=>labelKeys.has(text)?tr(labelKeys.get(text)):locale().sceneLabels?.[text]??text;
+const displayPlace=town=>locale().places?.[town]??town;
+const displayThing=thing=>locale().caseFiles?.[thing]?.[0]??thing;
+const fillTranslation=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>values[key]??"");
+const countLabel=(count,unit)=>language==="en"?String(count):count+unit;
+function updateLanguageControls(){
+ document.documentElement.lang=language;
+ document.title=tr("title");
+ for(const element of document.querySelectorAll("[data-label]")){
+   element.textContent=tr(element.dataset.label);
+   if(element.dataset.label==="language")element.lang=language==="ko"?"en":"ko";
+ }
+ for(const option of document.querySelectorAll("[data-language]"))option.checked=option.value===language;
+ document.querySelector("#nav").setAttribute("aria-label",tr("recordNav"));
+}
+document.addEventListener("change",e=>{
+ if(!e.target.matches("[data-language]")||!Object.hasOwn(lastCallLanguages,e.target.value))return;
+ language=e.target.value;
+ try{localStorage.setItem(languageStorageKey,language)}catch{}
+ updateLanguageControls();
+ render();
+});
 const labels={hunt:"헌팅",research:"조사",out:"외출",rest:"휴식",cook:"회복 · 요리",quiet:"회복 · 쉬기",call:"회복 · 캐스에게 전화"};
 const days=["월","화","수","목","금","토","일"];
 const towns=["네브래스카주 발렌타인","캔자스주 루커스","아이오와주 데코라","콜로라도주 살리다","미주리주 헤르만","위스콘신주 베이필드","미네소타주 위노나","몬태나주 리빙스턴","뉴멕시코주 타오스","오리건주 애스토리아","텍사스주 마파","인디애나주 매디슨","일리노이주 갈리나","와이오밍주 랜더","사우스다코타주 데드우드","오클라호마주 거스리","아칸소주 유레카스프링스","미시간주 마켓","버몬트주 브래틀버러","워싱턴주 포트타운젠드"];
@@ -127,6 +169,17 @@ for(const date of extraDates)tagDialogue("date."+date[0],date);
 for(const aftermath of huntAftermath)tagDialogue(aftermath[0]==="coat-collar"?"date.coat-collar":"hunt.aftermath."+aftermath[0],aftermath);
 tagDialogue("research.coat",researchCoatScene);
 tagDialogue("travel.milkshake",fastMilkshake);
+const storyNarrationsById=new Map([
+ ...scenes.map(entry=>[dialogueIds.get(entry),entry[1]]),
+ ...retirementContacts.map(entry=>[dialogueIds.get(entry),entry[2]]),
+ ...unansweredTexts.map(entry=>[dialogueIds.get(entry),entry[0]]),
+ ...casEmojiTexts.map(entry=>[dialogueIds.get(entry),entry[0]]),
+ ...huntingContacts.map(entry=>[dialogueIds.get(entry),entry[1]]),
+ ...extraDates.map(([id,,text])=>["date."+id,text]),
+ ...[...recoveryActivities,...recoveryVisits,...roadContacts,...roadMessages,...mixtapeGifts].map(entry=>[dialogueIds.get(entry),entry[1]]),
+ ...[...dinerAppetites,...parkedTogether,fastMilkshake,...recoveryWeekScenes.errands,...mealTexts].map(entry=>[dialogueIds.get(entry),entry[0]]),
+ ...huntAftermath.map(entry=>[dialogueIds.get(entry),entry[2]])
+]);
 const townDates=extraDates.filter(d=>d[1]==="town");
 const caveDates=extraDates.filter(d=>d[1]==="cave"||d[1]==="rest");
 const dateNote=([id, , text,type,...lines])=>({
@@ -239,8 +292,10 @@ function varied(a,k){
 const weekOrdinals=["첫째","둘째","셋째","넷째"];
 function weekDate(w){
  if(state.length===campaignWeeks){
+   if(language==="en")return locale().months[Math.floor((w-1)/4)]+", "+locale().ordinals[(w-1)%4];
    return (7+Math.floor((w-1)/4))+"월 "+weekOrdinals[(w-1)%4]+" 주";
  }
+ if(language==="en")return "Week "+w;
  const season=["봄","여름","가을","겨울"][Math.min(3,Math.floor((w-1)/13))];
  return season+" · "+w+"주 차";
 }
@@ -311,8 +366,9 @@ function shortContact(w,action){
  const available=eligible.filter(i=>!recent.includes(i));
  const index=pick(available.length?available:eligible);
  state.last.shortContact=[...recent,index].slice(-30);
- const [,type,text]=shortContacts[index];
- return {...note(text,type),briefContact:true,briefText:text};
+ const entry=shortContacts[index];
+ const [,type,text]=entry;
+ return {...note(text,type,undefined,dialogueIds.get(entry)),briefContact:true,briefText:text};
 }
 function hasCasContact(week,day){
  const row=week.rows[day];
@@ -836,8 +892,168 @@ function finish(route,together){
  rememberEnding(state.end);save();render();
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const renderLines=lines=>"<blockquote>"+lines.map(s=>{const [who,...message]=s.split("|");return "<p><strong>"+esc(who)+"</strong>　"+esc(message.join("|"))+"</p>"}).join("")+"</blockquote>";
-const details=r=>r.lines?"<details><summary>"+esc(r.type)+" 보기</summary>"+renderLines(r.lines)+"</details>":"";
+const renderLines=lines=>"<blockquote>"+lines.map(s=>{const [who,...message]=s.split("|");return "<p><strong>"+esc(displayLabel(who))+"</strong>　"+esc(message.join("|"))+"</p>"}).join("")+"</blockquote>";
+const englishCaseText=lastCallLanguages.en.caseText;
+const englishNarration={...lastCallLanguages.en.journalNarration};
+const englishOuting=lastCallLanguages.en.outingNarration;
+for(const town of towns){
+ const values={town:lastCallLanguages.en.places[town]};
+ englishNarration[town+"에 들렀다. 저녁까지 머물 생각이다."]=fillTranslation(englishOuting.arrival,values);
+ englishNarration["집으로 돌아오면서 지도에 "+town+" 위치를 표시했다."]=fillTranslation(englishOuting.map,values);
+}
+for(const meal of meals){
+ englishNarration["부엌에서 "+meal+objectParticle(meal)+" 만들었다."]=fillTranslation(lastCallLanguages.en.recoveryTalk.cooking,{meal:lastCallLanguages.en.mealFields.meal[meal]});
+}
+for(const [thing,rumor,clue,finish] of cases){
+ const translated=lastCallLanguages.en.caseFiles[thing];
+ if(!translated)continue;
+ const [,report,evidence,resolved]=translated;
+ englishNarration[rumor+"고 한다."]=fillTranslation(englishCaseText.reported,{rumor:report[0].toLowerCase()+report.slice(1)+"."});
+ englishNarration["제보 내용은 이랬다. "+rumor+"."]=fillTranslation(englishCaseText.tip,{rumor:report+"."});
+ englishNarration["현장 기록에 이런 메모가 있었다. "+clue.replace(/\.?$/,".")]=fillTranslation(englishCaseText.clue,{clue:evidence+"."});
+ englishNarration[clue]=evidence+".";
+ englishNarration[finish]=resolved+".";
+}
+function localizeCaseNarration(text){
+ return text
+   .replace(/지금 가는 곳은 ([^.\n]+)\. ([^.\n]+?) 사건이다\.|벙커에서 사건 기록을 펼쳤다\. ([^.\n]+?)에서 접수된 ([^.\n]+?) 사건이다\./g,(match,huntTown,huntThing,researchTown,researchThing)=>{
+     const town=displayPlace(huntTown??researchTown);
+     const original=huntThing??researchThing;
+     const thing=displayThing(original);
+     return thing===original?match:fillTranslation(englishCaseText[huntTown?"hunt":"research"],{town,thing,article:/^[aeiou]/i.test(thing)?"an":"a"});
+   })
+   .replace(/사건 파일을 지도 옆에 놓았다\. 현장에 가져갈 단서가 (\d+)개다\./g,(_,count)=>
+     fillTranslation(englishCaseText[count==="1"?"fileOne":"fileMany"],{count}))
+   .replace(/(갈비뼈|손목|어깨|무릎)에 부상을 입었다\. (캐스가 모텔로 날아와 치료해 줬다\.|캐스에게서 부재중 전화가 와 있었다\.)/g,(_,injury,outcome)=>
+     fillTranslation(englishCaseText[outcome.startsWith("캐스가")?"healed":"missed"],{injury:englishCaseText.injuries[injury]}));
+}
+function localizeCaseDialogue(row,id){
+ if(id==="hunt.aftermath.nickname"){
+   const nickname=row.lines[0]?.match(/‘([^’]+)’/)?.[1];
+   const thing=row.lines[1]?.match(/‘([^’]+)’/)?.[1];
+   if(nickname&&thing)return {...row,lines:englishCaseText.nicknameLines.map(line=>
+     fillTranslation(line,{nickname:englishCaseText.nicknames[nickname]??nickname,thing:displayThing(thing)}))};
+ }
+ if(row.lines?.[0]==="캐스|어디가 아파?"&&row.text.includes("캐스가 모텔로 날아와 치료해 줬다."))
+   return {...row,lines:englishCaseText.healingLines};
+ if(row.lines?.[0]==="캐스|내일 아침에 모텔로 갈게."&&row.text.includes("캐스에게서 부재중 전화가 와 있었다."))
+   return {...row,lines:englishCaseText.missedLines};
+ return row;
+}
+const escapePattern=text=>text.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const englishNarrationPattern=new RegExp(Object.keys(englishNarration)
+ .sort((a,b)=>b.length-a.length)
+ .map(escapePattern)
+ .join("|"),"g");
+const storyNarrationPatterns=new Map();
+const storyFields={town:lastCallLanguages.en.places,western:lastCallLanguages.en.films,...lastCallLanguages.en.mealFields};
+function localizeStoryNarration(text,original,english){
+ if(!original)return english;
+ const fields=Array.from(original.matchAll(/\{(\w+)\}/g),match=>match[1]);
+ if(!fields.length)return text.replace(original,()=>english);
+ if(!storyNarrationPatterns.has(original)){
+   const chunks=original.split(/\{\w+\}/).map(escapePattern);
+   const pattern=chunks[0]+fields.map((field,i)=>"("+Object.keys(storyFields[field]).map(escapePattern).join("|")+")"+chunks[i+1]).join("");
+   storyNarrationPatterns.set(original,new RegExp(pattern));
+ }
+ return text.replace(storyNarrationPatterns.get(original),(_, ...args)=>
+   fillTranslation(english,Object.fromEntries(fields.map((field,i)=>[field,storyFields[field][args[i]]]))));
+}
+function localizeMealDialogue(row,lines){
+ const context=[...(row.lines??[]),row.text].join("\n");
+ const values=Object.fromEntries(Object.entries(locale().mealFields).map(([field,choices])=>{
+   const source=Object.keys(choices).find(value=>context.includes(value));
+   return [field,choices[source]];
+ }));
+ return lines.map(line=>fillTranslation(line,values));
+}
+function displayQuestion(question){
+ const entry=locale().questions?.[question.id];
+ if(!entry)return question;
+ const [text,prompt,practical,open,practicalReply,openReply,closing]=entry;
+ return {...question,text,prompt,practical,open,practicalReply,openReply,closing};
+}
+function localizeQuestionRow(row,week){
+ const original=week.question;
+ const translated=displayQuestion(original);
+ if(translated===original)return row;
+ const lines=["캐스|"+translated.prompt];
+ if(week.replied!==undefined)lines.push(...questionReplyLines(translated,week.replied));
+ return {...row,text:row.text.replace(original.text,()=>translated.text),lines};
+}
+function localizeJournalRow(row,week,index){
+ if(language!=="en")return row;
+ const display=week?.question&&index===week.slot
+   ?localizeQuestionRow(row,week)
+   :localizeContactContent(row);
+ const text=localizeCaseNarration(display.text.replace(englishNarrationPattern,match=>englishNarration[match]));
+ return text===display.text?display:{...display,text};
+}
+const recoveryOpening="현장 일정을 미룬 뒤 캐스에게 전화했다. 캐스는 내일 오겠다고 했다.";
+const recoveryHintIntro="딘 케이브에서 레코드 한 면이 끝났다. 캐스가 앞으로 어떻게 지내고 싶은지 물었다.";
+const recoveryHintLines=Object.entries(retirementHints).map(([route,lines])=>[
+ route,new RegExp("^"+lines[0].split("{town}").map(escapePattern).join("(.+)")+"$")
+]);
+function localizeRecoveryTalk(row){
+ const copy=locale().recoveryTalk;
+ if(row.text.includes(recoveryOpening)&&row.lines.length===3){
+   const place=row.lines[1].includes("모텔")?"motel":"bunker";
+   return {...row,text:row.text.replace(recoveryOpening,()=>copy.opening),lines:[copy.openingDean,copy[place],copy.closingDean]};
+ }
+ if(row.text.includes(recoveryHintIntro)){
+   for(const [route,pattern] of recoveryHintLines){
+     const match=row.lines[0].match(pattern);
+     if(!match)continue;
+     const town=match[1]==="지난번에 들른 마을"?copy.fallbackTown:displayPlace(match[1]);
+     const lines=locale().recoveryHints[route].map(line=>fillTranslation(line,{town}));
+     return {...row,text:row.text.replace(recoveryHintIntro,()=>copy.hint),lines};
+   }
+ }
+ return row;
+}
+function localizeContactContent(row){
+ if(row.briefContact&&locale().briefs){
+   const entry=shortContacts.find(item=>dialogueIds.get(item)===row.dialogueId||
+     (item[1]===row.type&&(row.briefText?item[2]===row.briefText:row.text.includes(item[2]))));
+   const brief=entry&&locale().briefs[dialogueIds.get(entry)];
+   if(brief)return {...row,text:row.text.replace(entry[2],()=>brief),briefText:brief};
+ }
+ if(row.text===christmasNarration&&locale().christmas)return localizeChristmasGift(row);
+ const outing=locale().outingStories?.[row.lines?.[0]];
+ if(outing){
+   const [original,narration,...lines]=outing;
+   const text=localizeStoryNarration(row.text,original,narration);
+   if(text!==row.text)return {...row,text,lines};
+ }
+ const stories=locale().stories;
+ if(!stories)return row;
+ const id=row.dialogueId??dialogueIdFor(row.text,row.lines);
+ const visitPlan=locale().visitPlans?.[id];
+ if(visitPlan)return {...row,lines:visitPlan};
+ if(id==="text.meal.pancake-retake"){
+   const text=[mealTexts[0],mealTexts[9]].reduce((current,entry)=>
+     localizeStoryNarration(current,entry[0],stories[dialogueIds.get(entry)][0]),row.text);
+   return {...row,text,lines:locale().pancakeRetake};
+ }
+ const translation=stories[id];
+ if(!translation){
+   if(row.lines?.length){
+     const recovery=localizeRecoveryTalk(row);
+     if(recovery!==row)return recovery;
+     const original=Object.keys(locale().fixedContacts).find(text=>row.text.includes(text));
+     if(original){
+       const [narration,...lines]=locale().fixedContacts[original];
+       return {...row,text:row.text.replace(original,()=>narration),lines};
+     }
+   }
+   return localizeCaseDialogue(row,id);
+ }
+ const original=storyNarrationsById.get(id)??row.text;
+ const [narration,...lines]=translation;
+ const dialogue=id?.startsWith("text.meal.")?localizeMealDialogue(row,lines):lines;
+ return {...row,text:localizeStoryNarration(row.text,original,narration),lines:dialogue.length?dialogue:row.lines};
+}
+const details=r=>r.lines?"<details><summary>"+(language==="en"?"View "+esc(displayLabel(r.type)):esc(r.type)+" 보기")+"</summary>"+renderLines(r.lines)+"</details>":"";
 const visibleDays=w=>w.revealed??7;
 const waitingForReply=w=>w.choice!==undefined&&w.replied===undefined&&visibleDays(w)>w.slot;
 function advanceDay(){
@@ -853,22 +1069,25 @@ function advanceDay(){
  });
 }
 function journal(w,showReply=false){
- return '<ol class="rows">'+w.rows.slice(0,visibleDays(w)).map((r,i)=>{
+ return '<ol class="rows">'+w.rows.slice(0,visibleDays(w)).map((row,i)=>{
+   const r=localizeJournalRow(row,w,i);
    const replied=showReply&&i===w.slot&&w.replied!==undefined;
    const dialogue=replied?'<div data-reply-result tabindex="-1">'+renderLines(r.lines)+'</div>':details(r);
    const narration=esc(r.text).replaceAll("\n","<br>").replaceAll("캐스",'<span class="journal-cas">캐스</span>');
    const gift=i===0?renderChristmasGift(w):'';
-   return '<li><span class="day">'+days[i]+'</span><div>'+narration+dialogue+gift+'</div></li>';
+   return '<li><span class="day">'+locale().days[i]+'</span><div>'+narration+dialogue+gift+'</div></li>';
  }).join("")+"</ol>";
 }
 const titles={hunt:"다음 사건까지",research:"불이 켜진 벙커",out:"돌아가고 싶은 곳",rest:"부엌 불을 켜 둘게"};
 const plan={hunt:"캐스와 새 사건을 맡았다. 둘이 지도를 펴고 다음 목적지를 표시했다.",research:"레바논 벙커에 남아 사건 기록을 정리하고 현장에 있는 헌터들에게 단서를 보내기로 했다.",rest:"헌터 일을 그만두고 캔자스주 레바논에 살기로 했다. 첫 저녁엔 부엌에 냄비 하나만 올렸다."};
 const endingTitle=route=>combinedEndings[route]?.title??titles[route];
+const displayEndingTitle=route=>locale().endings?.[route]?.title??endingTitle(route);
 const endingIllustration=({route,home="house"})=>route==="out"?home:route;
 function endingPicture(end,style){
  const {route,home="house"}=end;
  const art=endingIllustration(end);
- const alt=route==="out"?settlementHomes[home].alt:(combinedEndings[route]?.alt??endingArt[route]);
+ const alt=route==="out"?(locale().homes?.[home]?.[2]??settlementHomes[home].alt):
+   (locale().endDetails?.art[route]??combinedEndings[route]?.alt??endingArt[route]);
  const dimensions=route==="heaven"?'width="384" height="192"':
    route==="beach"?'width="384" height="148"':'width="160" height="62"';
  return '<img class="'+style+'" src="art/end-'+esc(art)+'.png'+(route==="return-night"?"?v=2":"")+'" '+dimensions+' alt="'+esc(alt)+'">';
@@ -937,6 +1156,7 @@ function chooseEndingEpilogue(){
  const eligible=Object.keys(epilogueThresholds).filter(topic=>counts[topic]>=epilogueThresholds[topic]);
  return eligible.length?pick(eligible):null;
 }
+const christmasNarration="크리스마스가 다가오자 캐스가 선물 얘기를 꺼냈다.";
 function ensureChristmasGift(week){
  if(state.length!==campaignWeeks||week?.w!==campaignWeeks)return;
  if(week.christmasGift){
@@ -953,16 +1173,34 @@ function ensureChristmasGift(week){
  const restaurant=diningTown?diningTown+"에서 우리가 자주 가던 식당에":"우리 둘이 다음에 들를 식당에";
  const animal=gift==="animals"?pick(christmasAnimals):"";
  const lines=christmasGifts[gift].map(line=>line.replaceAll("{restaurant}",restaurant).replaceAll("{animal}",animal));
- week.christmasGift=note("크리스마스가 다가오자 캐스가 선물 얘기를 꺼냈다.","통화",lines);
+ week.christmasGift=note(christmasNarration,"통화",lines,"christmas."+gift);
  save();
 }
+function localizeChristmasGift(row){
+ const firstLine=row.lines[0];
+ const key=row.dialogueId?.split(".")[1]??Object.keys(christmasGifts).find(id=>{
+   const [start,field,end]=christmasGifts[id][0].split(/\{(animal|restaurant)\}/);
+   return field?firstLine.startsWith(start)&&firstLine.endsWith(end):firstLine===start;
+ });
+ const lines=locale().christmas[key];
+ if(!lines)return row;
+ const [start,field,end]=christmasGifts[key][0].split(/\{(animal|restaurant)\}/);
+ const value=field?firstLine.slice(start.length,firstLine.length-end.length):"";
+ const town=field==="restaurant"?value.split("에서 우리가 자주 가던 식당에")[0]:null;
+ const restaurant=town&&town!==value?fillTranslation(locale().christmasRestaurants.visited,{town:displayPlace(town)}):locale().christmasRestaurants.future;
+ return {...row,text:locale().christmasContext,lines:lines.map(line=>fillTranslation(line,{
+   animal:locale().christmasAnimals[value]??value,restaurant
+ }))};
+}
 function renderChristmasGift(week){
- const gift=week.christmasGift;
+ const gift=week.christmasGift&&localizeJournalRow(week.christmasGift);
  return gift?'<p>'+esc(gift.text).replaceAll("캐스",'<span class="journal-cas">캐스</span>')+'</p>'+details(gift):"";
 }
 function renderEndingEpilogue(end){
  const scene=endingEpilogues[end.epilogue];
- return scene?'<section class="ending-epilogue" aria-label="후일담"><p>'+esc(scene.intro)+'</p>'+renderLines(scene.lines)+'</section>':"";
+ if(!scene)return "";
+ const [intro,...lines]=locale().epilogues?.[end.epilogue]??[scene.intro,...scene.lines];
+ return '<section class="ending-epilogue" aria-label="'+esc(tr("epilogue"))+'"><p>'+esc(intro)+'</p>'+renderLines(lines)+'</section>';
 }
 function rememberEnding(end){
  if(end.route!=="heaven"&&!Object.hasOwn(end,"epilogue")){
@@ -983,11 +1221,15 @@ function rememberEnding(end){
 }
 const settlementLabels={house:"미국식 가정집",lake:"호숫가 통나무집",woods:"숲속 오두막",city:"도심 아파트"};
 function endingLocation(end){
+ const translated=locale().endings?.[end.route];
+ if(translated)return fillTranslation(translated.location,{town:displayPlace(end.town),home:locale().homes[end.home??"house"][0]});
  if(Object.hasOwn(combinedEndings,end.route))return combinedEndings[end.route].location(end.town);
  if(end.route==="out")return end.town+" · "+settlementLabels[end.home??"house"];
  return {hunt:"미국 곳곳 · 함께 헌팅을 계속함",research:"캔자스주 레바논 · 벙커",rest:"캔자스주 레바논 · 은퇴 후 정착"}[end.route];
 }
 function endingRelationship({route,together}){
+ const translated=locale().endings?.[route];
+ if(translated)return together?translated.relationship:(locale().endDetails.friendRelationships[route]??locale().endDetails.friends);
  const combined=combinedEndings[route];
  if(!together)return combined?.friendRelationship??"서로 연락을 이어가고 다음 만남을 약속함";
  if(combined)return combined.together;
@@ -1003,12 +1245,12 @@ function endingActivities(end){
  const decisive=end.route==="heaven"?[end.triggerAction]:leadingActivities(end.counts);
  const items=Object.entries(end.counts).map(([activity,count])=>{
    const highlighted=decisive.includes(activity);
-   const accessibleLabel=labels[activity]+" "+count+"회"+(highlighted?", 엔딩 결정 활동":"");
+   const accessibleLabel=displayLabel(labels[activity])+" "+countLabel(count,"회")+(highlighted?(language==="en"?", ending-defining activity":", 엔딩 결정 활동"):"");
    return '<li'+(highlighted?' class="ending-activity-decisive"':"")+'>'+
-     stamp(actionStamps[activity])+'<span aria-hidden="true">'+esc(count)+'회</span>'+
+     stamp(actionStamps[activity])+'<span aria-hidden="true">'+esc(countLabel(count,"회"))+'</span>'+
      '<span class="ending-activity-label">'+esc(accessibleLabel)+'</span></li>';
  }).join("");
- return '<ul class="ending-activities" role="list" aria-label="활동 횟수">'+items+'</ul>';
+ return '<ul class="ending-activities" role="list" aria-label="'+esc(tr("activityCounts"))+'">'+items+'</ul>';
 }
 function collectionIsComplete(endings=collectedEndings){
  const collectedRoutes=new Set(endings.map(({route})=>route));
@@ -1020,30 +1262,36 @@ function collectionView(){
    const badge=end.route==="heaven"?"secret":specialRoutes.has(end.route)?"special":"";
    const tag=badge?'<span class="ending-special">'+badge+'</span>':"";
    return '<li class="ending-card'+(badge?" ending-card-special":"")+'">' +endingPicture(end,"ending-thumbnail")+
-     '<div><h3>'+esc(endingTitle(end.route))+'</h3><p>'+esc(endingLocation(end))+'</p><p class="muted">'+esc(endingRelationship(end))+'</p>'+endingActivities(end)+'</div>'+tag+'</li>';
+     '<div><h3>'+esc(displayEndingTitle(end.route))+'</h3><p>'+esc(endingLocation(end))+'</p><p class="muted">'+esc(endingRelationship(end))+'</p>'+endingActivities(end)+'</div>'+tag+'</li>';
  }).join("");
  const complete=collectionIsComplete()?'<span class="collection-complete">COMPLETE</span>':"";
- return '<section class="panel"><div class="collection-heading"><h2>엔딩 컬렉션</h2>'+complete+'</div><ul class="ending-cards">'+cards+'</ul></section>';
+ return '<section class="panel"><div class="collection-heading"><h2>'+esc(tr("collectionTitle"))+'</h2>'+complete+'</div><ul class="ending-cards">'+cards+'</ul></section>';
 }
 function endingRestart(){
- return '<button type="button" id="ending-restart" data-toggle-reset aria-expanded="false" aria-controls="ending-restart-confirmation">새로 시작</button>'+
+ return '<button type="button" id="ending-restart" data-toggle-reset aria-expanded="false" aria-controls="ending-restart-confirmation">'+esc(tr("restart"))+'</button>'+
    '<div class="restart-confirmation ending-restart-confirmation" id="ending-restart-confirmation" role="region" aria-labelledby="ending-restart-message" hidden>'+
-   '<p id="ending-restart-message">7월 첫째주부터 다시 시작합니다.</p>'+
-   '<div class="restart-actions"><button type="button" data-cancel-reset>취소</button>'+
-   '<button type="button" class="primary" data-reset>새로 시작</button></div></div>';
+   '<p id="ending-restart-message">'+esc(tr("restartConfirm"))+'</p>'+
+   '<div class="restart-actions"><button type="button" data-cancel-reset>'+esc(tr("cancel"))+'</button>'+
+   '<button type="button" class="primary" data-reset>'+esc(tr("restart"))+'</button></div></div>';
 }
 function endView(){
  const {route,together,town,home="house"}=state.end;
  const illustration=endingPicture(state.end,"ending-art");
  const combined=combinedEndings[route];
+ const translated=locale().endings?.[route];
+ const translation=locale().endDetails;
  if(route==="heaven"){
    const finalWeek=state.weeks.at(-1);
-   return '<section class="panel"><div class="over">천국</div><h2>'+endingTitle(route)+'</h2>'+
-     illustration+'<p class="muted">'+esc(finalWeek.rows[0].text)+'</p><p>'+esc(combined.story())+'</p>'+
-     renderLines(combined.lines)+'<p>'+esc(combined.closing)+'</p><div class="ending-actions"><button data-tab="컬렉션">엔딩 컬렉션 보기</button>'+endingRestart()+'</div></section>';
+   const last=translation?translation.heavenLast[finalWeek.action==="hunt"?"hunt":"research"]:finalWeek.rows[0].text;
+   return '<section class="panel"><div class="over">'+esc(tr("heaven"))+'</div><h2>'+esc(displayEndingTitle(route))+'</h2>'+
+     illustration+'<p class="muted">'+esc(last)+'</p><p>'+esc(translated?.story??combined.story())+'</p>'+
+     renderLines(translated?.together??combined.lines)+'<p>'+esc(translated?.closing??combined.closing)+'</p><div class="ending-actions"><button data-tab="컬렉션">'+esc(tr("collectionOpen"))+'</button>'+endingRestart()+'</div></section>';
  }
  const place=state.places[town];
- const life=combined?combined.story(town):route==="out"?town+"에 살기로 했다. "+settlementHomes[home].line+" "+(place?.film?"이삿짐을 푸는데 캐스가 《"+place.film+"》를 틀던 자동차 극장의 상영 시간을 보내 왔다.":"새집 열쇠를 받고 나서 캐스에게 동네 사진을 보냈다."):plan[route];
+ const life=translated?fillTranslation(translated.story,{
+   town:displayPlace(town),home:locale().homes[home][1],
+   arrival:place?.film?fillTranslation(translation.arrival.film,{film:locale().films[place.film]??place.film}):translation.arrival.none
+ }):combined?combined.story(town):route==="out"?town+"에 살기로 했다. "+settlementHomes[home].line+" "+(place?.film?"이삿짐을 푸는데 캐스가 《"+place.film+"》를 틀던 자동차 극장의 상영 시간을 보내 왔다.":"새집 열쇠를 받고 나서 캐스에게 동네 사진을 보냈다."):plan[route];
  const couple={
   hunt:["캐스|다음 사건이 끝나도 같이 가도 돼?","딘|응. 사건 없어도 네 자린 여기야."],
   research:["캐스|이 의자는 내 자리야?","딘|응. 매일 와도 돼."],
@@ -1051,34 +1299,41 @@ function endView(){
   rest:["캐스|계란 사 갈게. 집에 몇 시에 와?","딘|이미 집이야. 우리 집 불 켜 놨어."]
  };
  const later=combined?combined.closing:state.seen.fish?"잠시 후 캐스가 다시 전화를 걸었다. “네가 물어본 물고기 말인데, 하나 더 알아냈어.”":state.seen.pickle?"저녁을 먹을 때 캐스의 접시에는 피클이 두 사람 몫만큼 놓여 있었다.":state.meal?"냉장고엔 만들어 둔 "+state.meal+" 한 접시가 남아 있었다. 접시를 두 장 꺼냈다.":"전화를 끊고 내일 일정을 비워 뒀다.";
- return '<section class="panel"><div class="over">'+(state.length===campaignWeeks?"다음 해 1월":"52주 이후")+'</div><h2>'+endingTitle(route)+'</h2>'+illustration+'<p>'+esc(life)+'</p>'+renderLines(combined?(together?combined.lines:combined.friends):together?couple[route]:(state.flags.voice?["캐스|내일 별일 없어도 전화해.","딘|그래. 저녁은 같이 먹자."]:["딘|내일 저녁에 시간 있어?","캐스|있어. 내가 먼저 전화할게."]))+'<p>'+esc(later)+'</p>'+renderEndingEpilogue(state.end)+endingRestart()+'</section>';
+ const localizedLater=translated?.closing??translation?.closings[state.seen.fish?"fish":state.seen.pickle?"pickle":state.meal?"meal":"none"];
+ const lines=translated?(together?translated.together:translated.friends??translation.friendLines[state.flags.voice?0:1]):
+   combined?(together?combined.lines:combined.friends):together?couple[route]:(state.flags.voice?["캐스|내일 별일 없어도 전화해.","딘|그래. 저녁은 같이 먹자."]:["딘|내일 저녁에 시간 있어?","캐스|있어. 내가 먼저 전화할게."]);
+ return '<section class="panel"><div class="over">'+(state.length===campaignWeeks?tr("nextYear"):tr("afterYear"))+'</div><h2>'+esc(displayEndingTitle(route))+'</h2>'+illustration+'<p>'+esc(life)+'</p>'+renderLines(lines)+'<p>'+esc(localizedLater??later)+'</p>'+renderEndingEpilogue(state.end)+endingRestart()+'</section>';
 }
 const actionStamps={hunt:0,research:1,out:2,rest:3,cook:4,quiet:5,call:6};
 const stamp=index=>'<span class="stamp" aria-hidden="true" style="--stamp:'+index+'"></span>';
 const hints={hunt:"현장으로 간다.",research:"사건의 단서를 모은다.",out:"새로운 장소로 외출한다",rest:"벙커에서 쉬고 요리한다.",cook:"장을 보고 부엌에서 쉰다.",quiet:"대부분의 시간을 집에서 보낸다.",call:"캐스에게 연락해 같이 쉬거나 가까운 곳에 다녀온다."};
 const fatigueChange=action=>{const change=cost(action);return change>0?"+"+change:"−"+Math.abs(change);};
-const weekTitle=w=>weekDate(w.w)+" · "+labels[w.action];
-const weekHeader=(label,current)=>'<div class="week-header over"><span>'+esc(label)+'</span><span class="week-progress">'+current+' / '+state.length+'주</span></div>';
+const weekTitle=w=>weekDate(w.w)+" · "+displayLabel(labels[w.action]);
+const weekHeader=(label,current)=>'<div class="week-header over"><span>'+esc(label)+'</span><span class="week-progress">'+current+' / '+countLabel(state.length,"주")+'</span></div>';
 function mainView(){
  if(state.end)return endView();
  const w=state.weeks.at(-1), n=state.weeks.length;
  if(state.ready&&n<state.length){
    const forced=state.energy===100, actions=forced?["quiet","cook","call"]:Object.keys(state.counts);
-   return '<section class="panel journal-main">'+weekHeader(weekDate(n+1),n+1)+'<h2>'+(forced?"이번 주는 회복한다":"이번 주엔 뭘 할까?")+'</h2>'+(forced?'<p>피로가 100에 도달했다. 현장 일정은 미뤄 두고 이 중 하나를 고른다.</p>':'')+'<div class="actions">'+actions.map(a=>'<button data-action="'+a+'"><strong>'+stamp(actionStamps[a])+labels[a]+'</strong><small>'+hints[a]+'</small><small class="fatigue-change">피로도 '+fatigueChange(a)+'</small></button>').join("")+'</div>'+'</section>';
+   return '<section class="panel journal-main">'+weekHeader(weekDate(n+1),n+1)+'<h2>'+(forced?tr("recoveryHeader"):tr("actionHeader"))+'</h2>'+(forced?'<p>'+esc(tr("recoveryHelp"))+'</p>':'')+'<div class="actions">'+actions.map(a=>'<button data-action="'+a+'"><strong>'+stamp(actionStamps[a])+'<span>'+esc(displayLabel(labels[a]))+'</span></strong><small>'+esc(displayLabel(hints[a]))+'</small><small class="fatigue-change">'+esc(tr("fatigue"))+' '+fatigueChange(a)+'</small></button>').join("")+'</div>'+'</section>';
  }
  const waiting=waitingForReply(w), complete=visibleDays(w)===7;
- const question=waiting?pendingQuestion(w):null;
- const choices=question?'<div class="choice"><h3>뭐라고 답할까?</h3>'+renderLines([w.rows[w.slot].lines[0]])+[question.practical,question.open].map((s,i)=>'<button data-reply="'+i+'">'+esc(s)+'</button>').join("")+'</div>':"";
+ const question=waiting?displayQuestion(pendingQuestion(w)):null;
+ const choices=question?'<div class="choice"><h3>'+esc(tr("reply"))+'</h3>'+renderLines([question.prompt?"캐스|"+question.prompt:w.rows[w.slot].lines[0]])+[question.practical,question.open].map((s,i)=>'<button data-reply="'+i+'">'+esc(s)+'</button>').join("")+'</div>':"";
  const route=n===state.length&&complete&&!waiting?endingRoute():null;
- const ending=route?'<div class="choice"><h3>다음 달의 첫 약속</h3><p>'+(state.flags.invite?"캐스가 물었다. “다음 달에도 네 일정에 내가 있어?”":state.flags.trust?"캐스가 문 옆에서 기다렸다. “이제 어떻게 지내고 싶어?”":state.flags.voice?"캐스가 별일 없이 전화했다. 이번엔 먼저 다음 달 얘기를 꺼냈다.":"일요일 밤, 먼저 캐스에게 전화했다.")+'</p>'+'<div class="record"><strong>'+endingTitle(route)+'</strong><button data-end="'+route+':1">“앞으로도 같이 있고 싶어.”</button><button data-end="'+route+':0">“내일 저녁에 시간 있어?”</button></div>'+'</div>':"";
- return '<section class="panel journal-main">'+weekHeader(weekTitle(w),n)+'<h2>딘의 일지</h2>'+journal(w,true)+choices+ending+(!waiting&&!complete?'<p class="journal-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></p>':'')+(!waiting&&complete&&n<state.length?'<button class="primary next" data-next>다음 주 계획</button>':'')+'</section>';
+ const prompt=state.flags.invite?"invite":state.flags.trust?"trust":state.flags.voice?"voice":"none";
+ const endingPrompts={invite:"캐스가 물었다. “다음 달에도 네 일정에 내가 있어?”",trust:"캐스가 문 옆에서 기다렸다. “이제 어떻게 지내고 싶어?”",voice:"캐스가 별일 없이 전화했다. 이번엔 먼저 다음 달 얘기를 꺼냈다.",none:"일요일 밤, 먼저 캐스에게 전화했다."};
+ const ending=route?'<div class="choice"><h3>'+esc(tr("endingChoice"))+'</h3><p>'+esc(locale().endDetails?.prompts[prompt]??endingPrompts[prompt])+'</p>'+'<div class="record"><strong>'+esc(displayEndingTitle(route))+'</strong><button data-end="'+route+':1">'+esc(tr("together"))+'</button><button data-end="'+route+':0">'+esc(tr("friends"))+'</button></div>'+'</div>':"";
+ return '<section class="panel journal-main">'+weekHeader(weekTitle(w),n)+'<h2>'+esc(tr("journalTitle"))+'</h2>'+journal(w,true)+choices+ending+(!waiting&&!complete?'<p class="journal-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></p>':'')+(!waiting&&complete&&n<state.length?'<button class="primary next" data-next>'+esc(tr("nextWeek"))+'</button>':'')+'</section>';
 }
 let calendarMonth=null, calendarWeek=null;
 const calendarWeeksPerMonth=4;
 const calendarMonthOf=week=>Math.floor((week-1)/calendarWeeksPerMonth);
 function calendarMonthLabel(month){
+ if(language==="en"&&state.length===campaignWeeks)return locale().months[month];
  if(state.length===campaignWeeks)return (month+7)+"월";
  const firstWeek=month*calendarWeeksPerMonth+1;
+ if(language==="en")return "Weeks "+firstWeek+"–"+Math.min(firstWeek+calendarWeeksPerMonth-1,state.length);
  return firstWeek+"–"+Math.min(firstWeek+calendarWeeksPerMonth-1,state.length)+"주";
 }
 function calendarCurrentWeek(){
@@ -1091,6 +1346,11 @@ function calendarSubject(week){
  if(!subject&&week.action==="research")subject=firstLine.match(/접수된 (.+ 사건)이다\./)?.[1];
  if(!subject&&week.action==="out")subject=firstLine.match(/^(.+)에 들렀다\./)?.[1];
  if(week.action==="rest")subject="벙커";
+ if(language==="en"&&subject?.endsWith(" 사건")){
+   const original=subject.slice(0,-3);
+   const thing=displayThing(original);
+   if(thing!==original)return fillTranslation(englishCaseText.caseLabel,{thing});
+ }
  return subject;
 }
 const sharedCalendarScenes=Object.values(sharedDays).flat().filter(scene=>typeof scene==="string");
@@ -1116,17 +1376,17 @@ function archives(){
  const rows=weeks.map((week,index)=>{
    const number=firstWeek+index;
    const active=week&&week===selected;
-   const cells=days.map((day,i)=>{
+   const cells=locale().days.map((day,i)=>{
      const visible=week&&i<visibleDays(week)&&week.rows[i];
      const met=visible&&calendarMetCas(week.rows[i],week,i);
-     const marker=met?'<span class="calendar-star" role="img" aria-label="'+day+'요일 캐스와 만남">★</span>':visible?'<span class="calendar-day-mark" aria-hidden="true">·</span>':"";
+     const marker=met?'<span class="calendar-star" role="img" aria-label="'+esc(language==="en"?day+" · Visit with Cas":day+"요일 캐스와 만남")+'">★</span>':visible?'<span class="calendar-day-mark" aria-hidden="true">·</span>':"";
      return '<span class="calendar-cell'+(visible?" calendar-day-logged":"")+'">'+marker+'</span>';
    }).join("");
-   const caption=esc(weekOrdinals[index]+" 주");
+   const caption=esc(locale().ordinals[index]);
    const icon=week&&Object.hasOwn(state.counts,week.action)?stamp(actionStamps[week.action]):"";
    const subject=week?calendarSubject(week):null;
-   const detail=subject?' · <span class="calendar-subject">'+esc(subject)+'</span>':"";
-   const activity=week?icon+'<span>'+esc(labels[week.action])+detail+'</span>':"";
+   const detail=subject?' · <span class="calendar-subject">'+esc(displayLabel(displayPlace(subject)))+'</span>':"";
+   const activity=week?icon+'<span>'+esc(displayLabel(labels[week.action]))+detail+'</span>':"";
    const line='<span class="calendar-caption"><span class="calendar-week-label">'+caption+
      (week?' ·':"")+'</span>'+activity+'</span><span class="calendar-days">'+cells+'</span>';
    const classes='calendar-week'+(number===current?" calendar-current":"")+(active?" calendar-selected":"");
@@ -1134,12 +1394,12 @@ function archives(){
    return '<button type="button" class="'+classes+'" data-calendar-week="'+number+'" aria-controls="calendar-journal" aria-pressed="'+Boolean(active)+'"'+(number===current?' aria-current="date"':"")+'>'+line+'</button>';
  }).join("");
  return '<section class="calendar-sheet" aria-labelledby="calendar-month-title"><div class="calendar-month">'+
-   navigation(-1,"이전 달","이전",month===0)+'<h2 id="calendar-month-title">'+monthLabel+'</h2>'+
-   navigation(1,"다음 달","다음",month===lastMonth)+'</div>'+
-   '<div class="calendar-weekdays" aria-hidden="true">'+days.map(day=>'<span>'+day+'</span>').join("")+'</div>'+
-   '<div class="calendar-weeks">'+rows+'</div><p class="calendar-legend"><span aria-hidden="true">★</span> 캐스와 만난 날</p></section>'+
+   navigation(-1,tr("previousMonth"),tr("previous"),month===0)+'<h2 id="calendar-month-title">'+monthLabel+'</h2>'+
+   navigation(1,tr("nextMonth"),tr("next"),month===lastMonth)+'</div>'+
+   '<div class="calendar-weekdays" aria-hidden="true">'+locale().days.map(day=>'<span>'+day+'</span>').join("")+'</div>'+
+   '<div class="calendar-weeks">'+rows+'</div><p class="calendar-legend"><span aria-hidden="true">★</span> '+esc(tr("metCas"))+'</p></section>'+
    '<section id="calendar-journal" class="panel calendar-journal">'+(selected?
-     '<h2>'+weekTitle(selected)+'</h2>'+journal(selected):'<p class="muted">이 달의 기록이 아직 없어.</p>')+'</section>';
+     '<h2>'+weekTitle(selected)+'</h2>'+journal(selected):'<p class="muted">'+esc(tr("noRecord"))+'</p>')+'</section>';
 }
 const contactFilters={all:"전체",text:"문자",call:"통화",visit:"만남"};
 const completionMessage=note("","문자",[
@@ -1147,7 +1407,7 @@ const completionMessage=note("","문자",[
  "딘|응. 무슨 일인데?",
  "캐스|없어. 그래도 보내 봤어.",
  "딘|그래, 다음엔 용건 없어도 전화해."
-]);
+],"completion");
 let contactFilter="all", contactMonth=null;
 const contactLatestMonth=()=>calendarMonthOf(calendarCurrentWeek())+Number(Boolean(state.completionMessage));
 function contactCategory(row,week,index){
@@ -1170,14 +1430,14 @@ function contactInbox(){
  const latest=contactLatestMonth();
  const month=contactMonth??latest;
  const endingMonth=state.completionMessage&&month===latest;
- const monthLabel=endingMonth?"1월":calendarMonthLabel(month);
+ const monthLabel=endingMonth?tr("januaryMonth"):calendarMonthLabel(month);
  const monthButton=(direction,label,arrow,disabled)=>
    '<button type="button" data-contact-month="'+direction+'" aria-label="'+label+'" aria-controls="inbox-month-entries"'+(disabled?' disabled':'')+'>'+arrow+'</button>';
- const navigation='<div class="inbox-month" role="group" aria-label="연락 월 선택">'+
-   monthButton(-1,"이전 달","&lt;",month===0)+'<h3 id="inbox-month-title">'+esc(monthLabel)+'</h3>'+
-   monthButton(1,"다음 달","&gt;",month===latest)+'</div>';
+ const navigation='<div class="inbox-month" role="group" aria-label="'+esc(tr("contactMonth"))+'">'+
+   monthButton(-1,tr("previousMonth"),"&lt;",month===0)+'<h3 id="inbox-month-title">'+esc(monthLabel)+'</h3>'+
+   monthButton(1,tr("nextMonth"),"&gt;",month===latest)+'</div>';
  const buttons=Object.entries(contactFilters).map(([id,label])=>
-   '<button type="button" data-contact-filter="'+id+'" aria-pressed="'+(id===contactFilter)+'">'+label+'</button>'
+   '<button type="button" data-contact-filter="'+id+'" aria-pressed="'+(id===contactFilter)+'">'+esc(displayLabel(label))+'</button>'
  ).join("");
  const start=month*calendarWeeksPerMonth;
  const entries=state.weeks.slice(start,start+calendarWeeksPerMonth).reverse().flatMap(week=>
@@ -1187,15 +1447,16 @@ function contactInbox(){
    }).reverse()
  ).filter(({row})=>row.briefContact||row.lines?.length);
  if(endingMonth)entries.unshift({row:completionMessage,ending:true});
- const body=entries.map(({row,index,week,ending})=>{
-   const category=contactCategory(row,week,index);
+ const body=entries.map(({row:source,index,week,ending})=>{
+   const row=localizeJournalRow(source,week,index);
+   const category=contactCategory(source,week,index);
    if(contactFilter!=="all"&&contactFilter!==category)return "";
-   const label=category==="visit"?contactPlace(row):contactFilters[category];
+   const label=category==="visit"?contactPlace(source):contactFilters[category];
    const icon=category==="text"?'<span class="inbox-envelope" aria-hidden="true"></span>':stamp(category==="call"?6:2);
-   const date=ending?"1월 첫째 주":weekDate(week.w)+" "+days[index];
+   const date=ending?tr("january"):weekDate(week.w)+" "+locale().days[index];
    const unread=ending&&state.completionMessage==="unread";
    const badge=unread?' <span class="inbox-new" data-completion-new>NEW</span>':"";
-   const heading=icon+'<span class="inbox-meta">'+esc(label)+' · '+esc(date)+badge+'</span>';
+   const heading=icon+'<span class="inbox-meta">'+esc(displayLabel(label))+' · '+esc(date)+badge+'</span>';
    if(row.briefContact){
      const text=row.briefText??shortContacts.find(([,type,summary])=>type===row.type&&row.text.includes(summary))?.[2]??row.text;
      return '<div class="inbox-entry inbox-brief">'+heading+'<p class="inbox-brief-text">'+esc(text)+'</p></div>';
@@ -1207,12 +1468,35 @@ function contactInbox(){
      '<span class="inbox-preview">'+esc(preview)+'</span></summary>'+
      '<div class="inbox-detail">'+(row.text?'<p class="inbox-context">'+esc(row.text)+'</p>':'')+renderLines(row.lines)+'</div></details>';
  }).join("");
- const empty=entries.length?"이달에는 이 종류의 연락이 없어.":"이달에는 캐스와 주고받은 연락이 없어.";
- return '<section class="panel contact-inbox"><h2><span class="inbox-envelope" aria-hidden="true"></span>캐스의 연락</h2>'+
-   navigation+'<div class="inbox-filters" role="group" aria-label="연락 종류">'+buttons+'</div>'+
+ const empty=entries.length?tr("noType"):tr("noContact");
+ return '<section class="panel contact-inbox"><h2><span class="inbox-envelope" aria-hidden="true"></span>'+esc(tr("contactTitle"))+'</h2>'+
+   navigation+'<div class="inbox-filters" role="group" aria-label="'+esc(tr("contactKinds"))+'">'+buttons+'</div>'+
    '<div class="inbox-entries" id="inbox-month-entries" role="region" aria-labelledby="inbox-month-title">'+(body||'<p class="muted inbox-empty">'+empty+'</p>')+'</div></section>';
 }
 const view=document.querySelector("#view");
+function setGameView(html){
+ view.innerHTML=html;
+ if(language!=="en")return;
+ const walker=document.createTreeWalker(view,NodeFilter.SHOW_TEXT);
+ const matches=[];
+ for(let node=walker.nextNode();node;node=walker.nextNode()){
+   if(/\bCas\b/.test(node.data))matches.push(node);
+ }
+ for(const node of matches){
+   const fragment=document.createDocumentFragment();
+   for(const part of node.data.split(/(\bCas\b)/)){
+     if(part==="Cas"){
+       const name=document.createElement("span");
+       name.className="cas-name";
+       name.textContent=part;
+       fragment.append(name);
+     }else if(part){
+       fragment.append(part);
+     }
+   }
+   node.replaceWith(fragment);
+ }
+}
 view.addEventListener("toggle",e=>{
  const message=e.target;
  if(state.completionMessage!=="unread"||!message.open||!message.matches("[data-completion-message]"))return;
@@ -1229,10 +1513,11 @@ settingsPanel.querySelector('input[value="'+textSpeed+'"]').checked=true;
 function setSettingsOpen(open){
  settingsPanel.hidden=!open;
  settingsToggle.setAttribute("aria-expanded",open);
+ if(open)settingsPanel.querySelector("[data-language]:checked").focus();
 }
 settingsPanel.addEventListener("change",e=>{
  const option=e.target;
- if(settingsToggle.hidden||!Object.hasOwn(textSpeedIntervals,option.value))return;
+ if(option.name!=="text-speed"||!Object.hasOwn(textSpeedIntervals,option.value))return;
  textSpeed=option.value;
  try{localStorage.setItem(textSpeedKey,textSpeed)}catch{}
  render();
@@ -1258,16 +1543,15 @@ function render(){
  }
  if(tab==="일지"&&week&&!state.end)rememberVisibleDialogues([week]);
  const unreadCompletionText=state.completionMessage==="unread";
- document.querySelector("#nav").innerHTML=["일지","캐스의 연락","기록"].map((t,i)=>{
-   const contact=t==="캐스의 연락";
-   const alert=contact&&unreadCompletionText?' class="contact-unread" aria-label="연락 · 새로 온 문자"':'';
-   return '<button data-tab="'+t+'" aria-selected="'+(tab===t)+'"'+alert+'>'+stamp([7,6,1][i])+(contact?"연락":t)+'</button>';
+ document.querySelector("#nav").innerHTML=[["일지","journal",7],["캐스의 연락","contacts",6],["기록","records",1]].map(([t,label,icon])=>{
+   const contact=label==="contacts";
+   const alert=contact&&unreadCompletionText?' class="contact-unread" aria-label="'+esc(tr("unread"))+'"':'';
+   return '<button data-tab="'+t+'" aria-selected="'+(tab===t)+'"'+alert+'>'+stamp(icon)+'<span lang="'+language+'">'+esc(tr(label))+'</span></button>';
  }).join("");
- view.innerHTML=tab==="일지"?mainView():tab==="컬렉션"?collectionView():tab==="캐스의 연락"?contactInbox():archives();
+ setGameView(tab==="일지"?mainView():tab==="컬렉션"?collectionView():tab==="캐스의 연락"?contactInbox():archives());
  const collectionToggle=document.querySelector("#collection-toggle");
  collectionToggle.hidden=collectedEndings.length===0;
  collectionToggle.setAttribute("aria-pressed",tab==="컬렉션");
- settingsToggle.hidden=collectionToggle.hidden;
  const status=document.querySelector("#status");
  const unfolding=week&&!state.ready&&(visibleDays(week)<7||waitingForReply(week));
  status.hidden=tab!=="일지"||Boolean(state.end)||Boolean(unfolding);
@@ -1275,16 +1559,16 @@ function render(){
    const c=state.case;
    const topTown=mostVisitedTown();
    const activities=Object.entries(state.counts).map(([action,count])=>
-     '<li><span class="notebook-activity">'+stamp(actionStamps[action])+labels[action]+
-     '</span><span>'+count+'회</span></li>').join("");
-   status.innerHTML='<section class="panel notebook"><h2>딘의 수첩</h2>'+
-     '<div class="notebook-fatigue"><span>피로도 <strong>'+state.energy+'/100</strong></span><progress aria-label="피로도" value="'+state.energy+'" max="100"></progress></div>'+
-     (state.injured?'<p class="muted notebook-injury">부상 회복 중</p>':"")+
-     '<ul class="notebook-activities" aria-label="이번 회차 활동 횟수">'+activities+'</ul>'+
-     '<p class="notebook-case">'+(c?esc(c.town)+' · '+esc(c.data[0])+' · 단서 '+c.clues+'개':"진행 중인 사건 없음")+'</p>'+
-     '<dl class="notebook-summary"><div><dt>해결한 사건</dt><dd>'+state.closed+'건</dd></div><div><dt>자주 방문한 외출지</dt><dd>'+esc(topTown??"아직 없음")+'</dd></div></dl></section>';
+     '<li><span class="notebook-activity">'+stamp(actionStamps[action])+esc(displayLabel(labels[action]))+
+     '</span><span>'+esc(countLabel(count,"회"))+'</span></li>').join("");
+   status.innerHTML='<section class="panel notebook"><h2>'+esc(tr("notebook"))+'</h2>'+
+     '<div class="notebook-fatigue"><span>'+esc(tr("fatigue"))+' <strong>'+state.energy+'/100</strong></span><progress aria-label="'+esc(tr("fatigue"))+'" value="'+state.energy+'" max="100"></progress></div>'+
+     (state.injured?'<p class="muted notebook-injury">'+esc(tr("injured"))+'</p>':"")+
+     '<ul class="notebook-activities" aria-label="'+esc(tr("thisRunCounts"))+'">'+activities+'</ul>'+
+     '<p class="notebook-case">'+(c?esc(displayPlace(c.town))+' · '+esc(displayThing(c.data[0]))+' · '+(language==="en"?c.clues+" "+(c.clues===1?"clue":"clues"):"단서 "+c.clues+"개"):esc(tr("noCase")))+'</p>'+
+     '<dl class="notebook-summary"><div><dt>'+esc(tr("casesClosed"))+'</dt><dd>'+esc(countLabel(state.closed,"건"))+'</dd></div><div><dt>'+esc(tr("popularTown"))+'</dt><dd>'+esc(topTown?displayPlace(topTown):tr("noVisit"))+'</dd></div></dl></section>';
  }
- document.querySelector("#save").textContent=storage?"진행 상황 자동 저장":"이 브라우저에서 자동 저장을 사용할 수 없음";
+ document.querySelector("#save").textContent=storage?tr("autosave"):tr("unavailableSave");
 }
 document.getElementById("start-game").addEventListener("click",()=>{
  if(openingSeen)return;
@@ -1307,14 +1591,14 @@ document.addEventListener("click",e=>{
    if(target<0||target>calendarMonthOf(state.length))return;
    calendarMonth=target;
    calendarWeek=null;
-   view.innerHTML=archives();
+   setGameView(archives());
    (view.querySelector('[data-calendar-month="'+a.calendarMonth+'"]:not(:disabled)')??
     view.querySelector('[data-calendar-month]:not(:disabled)'))?.focus({preventScroll:true});
    return;
  }
  else if(tab==="기록"&&a.calendarWeek){
    calendarWeek=Number(a.calendarWeek);
-   view.innerHTML=archives();
+   setGameView(archives());
    view.querySelector('[data-calendar-week="'+calendarWeek+'"]').focus({preventScroll:true});
    return;
  }
@@ -1323,14 +1607,14 @@ document.addEventListener("click",e=>{
    const target=(contactMonth??latest)+Number(a.contactMonth);
    if(target<0||target>latest)return;
    contactMonth=target;
-   view.innerHTML=contactInbox();
+   setGameView(contactInbox());
    (view.querySelector('[data-contact-month="'+a.contactMonth+'"]:not(:disabled)')??
     view.querySelector('[data-contact-month]:not(:disabled)'))?.focus({preventScroll:true});
    return;
  }
  else if(a.contactFilter&&tab==="캐스의 연락"&&Object.hasOwn(contactFilters,a.contactFilter)){
    contactFilter=a.contactFilter;
-   view.innerHTML=contactInbox();
+   setGameView(contactInbox());
    view.querySelector('[data-contact-filter="'+contactFilter+'"]').focus({preventScroll:true});
    return;
  }
@@ -1338,11 +1622,10 @@ document.addEventListener("click",e=>{
  else if(a.reply!==undefined)reply(a.reply==="1");
  else if(a.next!==undefined){const w=state.weeks.at(-1);if(visibleDays(w)!==7||waitingForReply(w))return;state.ready=true;save();render();}
  else if(a.end){const [route,together]=a.end.split(":");finish(route,together==="1");}
- else if(b===settingsToggle&&!settingsToggle.hidden){
+ else if(b===settingsToggle){
    const open=settingsPanel.hidden;
    if(open)setRestartOpen(document.getElementById("restart"),document.getElementById("restart-confirmation"),false);
    setSettingsOpen(open);
-   if(open)settingsPanel.querySelector("input:checked").focus();
    return;
  }
  else if(a.toggleReset!==undefined){
@@ -1379,5 +1662,6 @@ document.addEventListener("click",e=>{
 rememberVisibleDialogues(state.weeks);
 collectedEndings=readCollection();
 if(state.end)rememberEnding(state.end);
+updateLanguageControls();
 render();
 </script></body></html>
